@@ -443,10 +443,20 @@ export function AdvancedPdfEditor({
       {/* Main Toolbar - pdf.net style */}
       <div className="bg-white border-b border-gray-200 px-2 py-1 flex items-center gap-1">
         {tools.map(({ id, label, icon }) => (
-          <button key={id} onClick={() => { setActiveTool(id); setAddTextMode(false); setSelectedTextId(null); }}
+          <button
+            key={id}
+            onClick={() => {
+              setActiveTool(id);
+              setAddTextMode(false);
+              setSelectedTextId(null);
+            }}
             disabled={disabled}
-            className={`flex flex-col items-center px-2 py-1 rounded min-w-[45px] transition-colors ${activeTool === id ? 'bg-purple-100 text-purple-700' : 'hover:bg-gray-100 text-gray-600'
-              }`}>
+            aria-label={`${label} tool`}
+            aria-pressed={activeTool === id}
+            className={`flex flex-col items-center px-2 py-1 rounded min-w-[45px] transition-colors focus-visible:ring-2 focus-visible:ring-purple-500 focus-visible:ring-offset-1 outline-none ${
+              activeTool === id ? 'bg-purple-100 text-purple-700' : 'hover:bg-gray-100 text-gray-600'
+            }`}
+          >
             {icon}
             <span className="text-[9px] mt-0.5">{label}</span>
           </button>
@@ -455,21 +465,50 @@ export function AdvancedPdfEditor({
         <div className="w-px h-8 bg-gray-300 mx-1" />
 
         {/* Undo/Redo */}
-        <button onClick={handleUndo} disabled={historyIndex <= 0} className="p-2 rounded hover:bg-gray-100 disabled:opacity-30" title="Undo">
+        <button
+          onClick={handleUndo}
+          disabled={historyIndex <= 0}
+          className="p-2 rounded hover:bg-gray-100 disabled:opacity-30 focus-visible:ring-2 focus-visible:ring-purple-500 focus-visible:ring-offset-1 outline-none"
+          title="Undo"
+          aria-label="Undo"
+        >
           {icons.undo}
         </button>
-        <button onClick={handleRedo} disabled={historyIndex >= history.length - 1} className="p-2 rounded hover:bg-gray-100 disabled:opacity-30" title="Redo">
+        <button
+          onClick={handleRedo}
+          disabled={historyIndex >= history.length - 1}
+          className="p-2 rounded hover:bg-gray-100 disabled:opacity-30 focus-visible:ring-2 focus-visible:ring-purple-500 focus-visible:ring-offset-1 outline-none"
+          title="Redo"
+          aria-label="Redo"
+        >
           {icons.redo}
         </button>
 
         <div className="w-px h-8 bg-gray-300 mx-1" />
 
         {/* Zoom */}
-        <button onClick={() => setZoom(z => Math.max(0.5, z - 0.25))} disabled={zoom <= 0.5} className="p-1.5 rounded hover:bg-gray-100 disabled:opacity-30">
+        <button
+          onClick={() => setZoom((z) => Math.max(0.5, z - 0.25))}
+          disabled={zoom <= 0.5}
+          className="p-1.5 rounded hover:bg-gray-100 disabled:opacity-30 focus-visible:ring-2 focus-visible:ring-purple-500 focus-visible:ring-offset-1 outline-none"
+          aria-label="Zoom out"
+        >
           {icons.zoomOut}
         </button>
-        <span className="text-xs w-12 text-center">{Math.round(zoom * 100)}%</span>
-        <button onClick={() => setZoom(z => Math.min(2, z + 0.25))} disabled={zoom >= 2} className="p-1.5 rounded hover:bg-gray-100 disabled:opacity-30">
+        <span
+          className="text-xs w-12 text-center"
+          role="status"
+          aria-live="polite"
+          aria-label={`Current zoom: ${Math.round(zoom * 100)}%`}
+        >
+          {Math.round(zoom * 100)}%
+        </span>
+        <button
+          onClick={() => setZoom((z) => Math.min(2, z + 0.25))}
+          disabled={zoom >= 2}
+          className="p-1.5 rounded hover:bg-gray-100 disabled:opacity-30 focus-visible:ring-2 focus-visible:ring-purple-500 focus-visible:ring-offset-1 outline-none"
+          aria-label="Zoom in"
+        >
           {icons.zoomIn}
         </button>
       </div>
@@ -478,53 +517,115 @@ export function AdvancedPdfEditor({
       {(activeTool === 'text' || activeTool === 'sign' || selectedTextId || addTextMode || newTextPosition) && (
         <div className="bg-gray-50 border-b border-gray-200 px-3 py-1.5 flex items-center gap-2">
           {/* Add text button */}
-          <button onClick={() => { setAddTextMode(!addTextMode); setSelectedTextId(null); }}
-            className={`flex items-center gap-1 px-2 py-1 rounded text-sm ${addTextMode ? 'bg-purple-100 text-purple-700' : 'hover:bg-gray-200'}`}>
-            <span className="text-lg">+</span> Add text
+          <button
+            onClick={() => {
+              setAddTextMode(!addTextMode);
+              setSelectedTextId(null);
+            }}
+            aria-pressed={addTextMode}
+            className={`flex items-center gap-1 px-2 py-1 rounded text-sm focus-visible:ring-2 focus-visible:ring-purple-500 focus-visible:ring-offset-1 outline-none ${
+              addTextMode ? 'bg-purple-100 text-purple-700' : 'hover:bg-gray-200'
+            }`}
+          >
+            <span className="text-lg" aria-hidden="true">
+              +
+            </span>{' '}
+            Add text
           </button>
 
           <div className="w-px h-6 bg-gray-300" />
 
           {/* Color picker */}
           <div className="flex items-center gap-1">
-            {COLORS.slice(0, 6).map(c => (
-              <button key={c.name} onClick={() => setActiveColor(c.value)}
-                className={`w-5 h-5 rounded-full border-2 ${activeColor.r === c.value.r && activeColor.g === c.value.g && activeColor.b === c.value.b ? 'border-purple-500' : 'border-gray-300'}`}
-                style={{ backgroundColor: c.hex }} title={c.name} />
+            {COLORS.slice(0, 6).map((c) => (
+              <button
+                key={c.name}
+                onClick={() => setActiveColor(c.value)}
+                className={`w-5 h-5 rounded-full border-2 focus-visible:ring-2 focus-visible:ring-purple-500 focus-visible:ring-offset-1 outline-none ${
+                  activeColor.r === c.value.r &&
+                  activeColor.g === c.value.g &&
+                  activeColor.b === c.value.b
+                    ? 'border-purple-500'
+                    : 'border-gray-300'
+                }`}
+                style={{ backgroundColor: c.hex }}
+                title={c.name}
+                aria-label={`Set color to ${c.name}`}
+                aria-pressed={
+                  activeColor.r === c.value.r &&
+                  activeColor.g === c.value.g &&
+                  activeColor.b === c.value.b
+                }
+              />
             ))}
           </div>
 
           <div className="w-px h-6 bg-gray-300" />
 
           {/* Font */}
-          <select value={activeFont} onChange={e => setActiveFont(e.target.value)}
-            className="border border-gray-300 rounded px-2 py-0.5 text-sm bg-white min-w-[100px]">
-            {FONTS.map(f => <option key={f.name} value={f.value}>{f.name}</option>)}
+          <select
+            value={activeFont}
+            onChange={(e) => setActiveFont(e.target.value)}
+            className="border border-gray-300 rounded px-2 py-0.5 text-sm bg-white min-w-[100px] focus:ring-2 focus:ring-purple-500 outline-none"
+            aria-label="Select font"
+          >
+            {FONTS.map((f) => (
+              <option key={f.name} value={f.value}>
+                {f.name}
+              </option>
+            ))}
           </select>
 
           {/* Size */}
-          <select value={fontSize} onChange={e => setFontSize(Number(e.target.value))}
-            className="border border-gray-300 rounded px-2 py-0.5 text-sm bg-white w-14">
-            {FONT_SIZES.map(s => <option key={s} value={s}>{s}</option>)}
+          <select
+            value={fontSize}
+            onChange={(e) => setFontSize(Number(e.target.value))}
+            className="border border-gray-300 rounded px-2 py-0.5 text-sm bg-white w-14 focus:ring-2 focus:ring-purple-500 outline-none"
+            aria-label="Select font size"
+          >
+            {FONT_SIZES.map((s) => (
+              <option key={s} value={s}>
+                {s}
+              </option>
+            ))}
           </select>
 
           <div className="w-px h-6 bg-gray-300" />
 
           {/* Bold/Italic */}
-          <button onClick={() => setIsBold(!isBold)}
-            className={`p-1.5 rounded ${isBold ? 'bg-purple-100 text-purple-700' : 'hover:bg-gray-200'}`} title="Bold">
+          <button
+            onClick={() => setIsBold(!isBold)}
+            className={`p-1.5 rounded focus-visible:ring-2 focus-visible:ring-purple-500 focus-visible:ring-offset-1 outline-none ${
+              isBold ? 'bg-purple-100 text-purple-700' : 'hover:bg-gray-200'
+            }`}
+            title="Bold"
+            aria-label="Bold"
+            aria-pressed={isBold}
+          >
             {icons.bold}
           </button>
-          <button onClick={() => setIsItalic(!isItalic)}
-            className={`p-1.5 rounded ${isItalic ? 'bg-purple-100 text-purple-700' : 'hover:bg-gray-200'}`} title="Italic">
+          <button
+            onClick={() => setIsItalic(!isItalic)}
+            className={`p-1.5 rounded focus-visible:ring-2 focus-visible:ring-purple-500 focus-visible:ring-offset-1 outline-none ${
+              isItalic ? 'bg-purple-100 text-purple-700' : 'hover:bg-gray-200'
+            }`}
+            title="Italic"
+            aria-label="Italic"
+            aria-pressed={isItalic}
+          >
             {icons.italic}
           </button>
 
           <div className="w-px h-6 bg-gray-300" />
 
           {/* Delete */}
-          <button onClick={handleDeleteText} disabled={!selectedTextId}
-            className="p-1.5 rounded hover:bg-red-100 hover:text-red-600 disabled:opacity-30" title="Delete">
+          <button
+            onClick={handleDeleteText}
+            disabled={!selectedTextId}
+            className="p-1.5 rounded hover:bg-red-100 hover:text-red-600 disabled:opacity-30 focus-visible:ring-2 focus-visible:ring-purple-500 focus-visible:ring-offset-1 outline-none"
+            title="Delete"
+            aria-label="Delete selected text"
+          >
             {icons.delete}
           </button>
         </div>
@@ -534,15 +635,39 @@ export function AdvancedPdfEditor({
       {activeTool === 'draw' && (
         <div className="bg-gray-50 border-b border-gray-200 px-3 py-1.5 flex items-center gap-2">
           <span className="text-sm text-gray-600">Stroke:</span>
-          <select value={strokeWidth} onChange={e => setStrokeWidth(Number(e.target.value))}
-            className="border border-gray-300 rounded px-2 py-0.5 text-sm bg-white w-16">
-            {[1, 2, 3, 4, 5, 8, 10, 15].map(w => <option key={w} value={w}>{w}px</option>)}
+          <select
+            value={strokeWidth}
+            onChange={(e) => setStrokeWidth(Number(e.target.value))}
+            className="border border-gray-300 rounded px-2 py-0.5 text-sm bg-white w-16 focus:ring-2 focus:ring-purple-500 outline-none"
+            aria-label="Select stroke width"
+          >
+            {[1, 2, 3, 4, 5, 8, 10, 15].map((w) => (
+              <option key={w} value={w}>
+                {w}px
+              </option>
+            ))}
           </select>
           <div className="w-px h-6 bg-gray-300" />
-          {COLORS.slice(0, 6).map(c => (
-            <button key={c.name} onClick={() => setActiveColor(c.value)}
-              className={`w-5 h-5 rounded-full border-2 ${activeColor.r === c.value.r && activeColor.g === c.value.g && activeColor.b === c.value.b ? 'border-purple-500' : 'border-gray-300'}`}
-              style={{ backgroundColor: c.hex }} />
+          {COLORS.slice(0, 6).map((c) => (
+            <button
+              key={c.name}
+              onClick={() => setActiveColor(c.value)}
+              className={`w-5 h-5 rounded-full border-2 focus-visible:ring-2 focus-visible:ring-purple-500 focus-visible:ring-offset-1 outline-none ${
+                activeColor.r === c.value.r &&
+                activeColor.g === c.value.g &&
+                activeColor.b === c.value.b
+                  ? 'border-purple-500'
+                  : 'border-gray-300'
+              }`}
+              style={{ backgroundColor: c.hex }}
+              title={c.name}
+              aria-label={`Set stroke color to ${c.name}`}
+              aria-pressed={
+                activeColor.r === c.value.r &&
+                activeColor.g === c.value.g &&
+                activeColor.b === c.value.b
+              }
+            />
           ))}
         </div>
       )}
@@ -550,12 +675,29 @@ export function AdvancedPdfEditor({
       {/* Text input bar when editing */}
       {selectedTextId && (
         <div className="bg-white border-b border-gray-200 px-3 py-2 flex items-center gap-2">
-          <input ref={textInputRef} type="text" value={editingText} onChange={e => handleTextChange(e.target.value)}
-            className="flex-1 max-w-md px-3 py-1 border border-gray-300 rounded text-sm"
-            style={{ fontFamily: activeFont, fontWeight: isBold ? 'bold' : 'normal', fontStyle: isItalic ? 'italic' : 'normal' }}
+          <input
+            ref={textInputRef}
+            type="text"
+            value={editingText}
+            onChange={(e) => handleTextChange(e.target.value)}
+            className="flex-1 max-w-md px-3 py-1 border border-gray-300 rounded text-sm focus:ring-2 focus:ring-purple-500 outline-none"
+            style={{
+              fontFamily: activeFont,
+              fontWeight: isBold ? 'bold' : 'normal',
+              fontStyle: isItalic ? 'italic' : 'normal',
+            }}
             placeholder="Edit text..."
-            onKeyDown={e => { if (e.key === 'Enter' || e.key === 'Escape') handleCloseEditor(); }} />
-          <button onClick={handleCloseEditor} className="px-3 py-1 bg-purple-600 text-white rounded text-sm hover:bg-purple-700">Done</button>
+            aria-label="Edit text content"
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === 'Escape') handleCloseEditor();
+            }}
+          />
+          <button
+            onClick={handleCloseEditor}
+            className="px-3 py-1 bg-purple-600 text-white rounded text-sm hover:bg-purple-700 focus-visible:ring-2 focus-visible:ring-purple-500 focus-visible:ring-offset-1 outline-none"
+          >
+            Done
+          </button>
         </div>
       )}
 
@@ -563,13 +705,42 @@ export function AdvancedPdfEditor({
       {newTextPosition && (
         <div className="bg-white border-b border-gray-200 px-3 py-2 flex items-center gap-2">
           <span className="text-sm text-gray-600">New text:</span>
-          <input type="text" value={newTextValue} onChange={e => setNewTextValue(e.target.value)} autoFocus
-            className="flex-1 max-w-md px-3 py-1 border border-gray-300 rounded text-sm"
-            style={{ fontFamily: activeFont, fontWeight: isBold ? 'bold' : 'normal', fontStyle: isItalic ? 'italic' : 'normal' }}
+          <input
+            type="text"
+            value={newTextValue}
+            onChange={(e) => setNewTextValue(e.target.value)}
+            autoFocus
+            className="flex-1 max-w-md px-3 py-1 border border-gray-300 rounded text-sm focus:ring-2 focus:ring-purple-500 outline-none"
+            style={{
+              fontFamily: activeFont,
+              fontWeight: isBold ? 'bold' : 'normal',
+              fontStyle: isItalic ? 'italic' : 'normal',
+            }}
             placeholder="Type new text..."
-            onKeyDown={e => { if (e.key === 'Enter') handleAddNewText(); if (e.key === 'Escape') { setNewTextPosition(null); setAddTextMode(false); } }} />
-          <button onClick={handleAddNewText} className="px-3 py-1 bg-purple-600 text-white rounded text-sm hover:bg-purple-700">Add</button>
-          <button onClick={() => { setNewTextPosition(null); setAddTextMode(false); }} className="px-3 py-1 border border-gray-300 rounded text-sm hover:bg-gray-100">Cancel</button>
+            aria-label="New text content"
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') handleAddNewText();
+              if (e.key === 'Escape') {
+                setNewTextPosition(null);
+                setAddTextMode(false);
+              }
+            }}
+          />
+          <button
+            onClick={handleAddNewText}
+            className="px-3 py-1 bg-purple-600 text-white rounded text-sm hover:bg-purple-700 focus-visible:ring-2 focus-visible:ring-purple-500 focus-visible:ring-offset-1 outline-none"
+          >
+            Add
+          </button>
+          <button
+            onClick={() => {
+              setNewTextPosition(null);
+              setAddTextMode(false);
+            }}
+            className="px-3 py-1 border border-gray-300 rounded text-sm hover:bg-gray-100 focus-visible:ring-2 focus-visible:ring-purple-500 focus-visible:ring-offset-1 outline-none"
+          >
+            Cancel
+          </button>
         </div>
       )}
 
@@ -707,10 +878,22 @@ export function AdvancedPdfEditor({
           <span className="text-gray-600">Page {currentPage} of {totalPages}</span>
           {totalPages > 1 && (
             <>
-              <button onClick={() => onPageChange?.(Math.max(1, currentPage - 1))} disabled={currentPage === 1}
-                className="px-2 py-0.5 hover:bg-gray-100 rounded disabled:opacity-30">←</button>
-              <button onClick={() => onPageChange?.(Math.min(totalPages, currentPage + 1))} disabled={currentPage === totalPages}
-                className="px-2 py-0.5 hover:bg-gray-100 rounded disabled:opacity-30">→</button>
+              <button
+                onClick={() => onPageChange?.(Math.max(1, currentPage - 1))}
+                disabled={currentPage === 1}
+                aria-label="Previous page"
+                className="px-2 py-0.5 hover:bg-gray-100 rounded disabled:opacity-30 focus-visible:ring-2 focus-visible:ring-purple-500 outline-none"
+              >
+                ←
+              </button>
+              <button
+                onClick={() => onPageChange?.(Math.min(totalPages, currentPage + 1))}
+                disabled={currentPage === totalPages}
+                aria-label="Next page"
+                className="px-2 py-0.5 hover:bg-gray-100 rounded disabled:opacity-30 focus-visible:ring-2 focus-visible:ring-purple-500 outline-none"
+              >
+                →
+              </button>
             </>
           )}
         </div>
