@@ -1,0 +1,3 @@
+## 2025-05-15 - [Toolbar Accessibility Pattern]
+**Learning:** Complex editor toolbars often rely heavily on icons, making them completely opaque to screen readers. Merely adding tooltips (via `title`) is insufficient as screen readers don't always announce them, and they don't communicate state (active vs. inactive).
+**Action:** Always implement a three-part accessibility check for toolbars: 1) `aria-label` for all icon-only buttons, 2) `aria-pressed` for all toggleable tools/formatting, and 3) `focus-visible:ring` styles to ensure keyboard users can track their position without default browser outlines which are often suppressed by UI libraries.
