@@ -444,32 +444,30 @@ export function AdvancedPdfEditor({
       <div className="bg-white border-b border-gray-200 px-2 py-1 flex items-center gap-1">
         {tools.map(({ id, label, icon }) => (
           <button key={id} onClick={() => { setActiveTool(id); setAddTextMode(false); setSelectedTextId(null); }}
-            disabled={disabled}
-            className={`flex flex-col items-center px-2 py-1 rounded min-w-[45px] transition-colors ${activeTool === id ? 'bg-purple-100 text-purple-700' : 'hover:bg-gray-100 text-gray-600'
+            disabled={disabled} aria-label={label} aria-pressed={activeTool === id}
+            className={`flex flex-col items-center px-2 py-1 rounded min-w-[45px] transition-colors focus-visible:ring-2 focus-visible:ring-purple-500 focus-visible:outline-none ${activeTool === id ? 'bg-purple-100 text-purple-700' : 'hover:bg-gray-100 text-gray-600'
               }`}>
             {icon}
-            <span className="text-[9px] mt-0.5">{label}</span>
+            <span className="text-[9px] mt-0.5" aria-hidden="true">{label}</span>
           </button>
         ))}
-
         <div className="w-px h-8 bg-gray-300 mx-1" />
-
-        {/* Undo/Redo */}
-        <button onClick={handleUndo} disabled={historyIndex <= 0} className="p-2 rounded hover:bg-gray-100 disabled:opacity-30" title="Undo">
+        <button onClick={handleUndo} disabled={historyIndex <= 0} aria-label="Undo" title="Undo"
+          className="p-2 rounded hover:bg-gray-100 disabled:opacity-30 focus-visible:ring-2 focus-visible:ring-purple-500 focus-visible:outline-none">
           {icons.undo}
         </button>
-        <button onClick={handleRedo} disabled={historyIndex >= history.length - 1} className="p-2 rounded hover:bg-gray-100 disabled:opacity-30" title="Redo">
+        <button onClick={handleRedo} disabled={historyIndex >= history.length - 1} aria-label="Redo" title="Redo"
+          className="p-2 rounded hover:bg-gray-100 disabled:opacity-30 focus-visible:ring-2 focus-visible:ring-purple-500 focus-visible:outline-none">
           {icons.redo}
         </button>
-
         <div className="w-px h-8 bg-gray-300 mx-1" />
-
-        {/* Zoom */}
-        <button onClick={() => setZoom(z => Math.max(0.5, z - 0.25))} disabled={zoom <= 0.5} className="p-1.5 rounded hover:bg-gray-100 disabled:opacity-30">
+        <button onClick={() => setZoom(z => Math.max(0.5, z - 0.25))} disabled={zoom <= 0.5} aria-label="Zoom out" title="Zoom out"
+          className="p-1.5 rounded hover:bg-gray-100 disabled:opacity-30 focus-visible:ring-2 focus-visible:ring-purple-500 focus-visible:outline-none">
           {icons.zoomOut}
         </button>
-        <span className="text-xs w-12 text-center">{Math.round(zoom * 100)}%</span>
-        <button onClick={() => setZoom(z => Math.min(2, z + 0.25))} disabled={zoom >= 2} className="p-1.5 rounded hover:bg-gray-100 disabled:opacity-30">
+        <span className="text-xs w-12 text-center" role="status" aria-live="polite">{Math.round(zoom * 100)}%</span>
+        <button onClick={() => setZoom(z => Math.min(2, z + 0.25))} disabled={zoom >= 2} aria-label="Zoom in" title="Zoom in"
+          className="p-1.5 rounded hover:bg-gray-100 disabled:opacity-30 focus-visible:ring-2 focus-visible:ring-purple-500 focus-visible:outline-none">
           {icons.zoomIn}
         </button>
       </div>
