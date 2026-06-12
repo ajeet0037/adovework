@@ -445,31 +445,33 @@ export function AdvancedPdfEditor({
         {tools.map(({ id, label, icon }) => (
           <button key={id} onClick={() => { setActiveTool(id); setAddTextMode(false); setSelectedTextId(null); }}
             disabled={disabled}
+            aria-label={`${label} tool`}
+            aria-pressed={activeTool === id}
             className={`flex flex-col items-center px-2 py-1 rounded min-w-[45px] transition-colors ${activeTool === id ? 'bg-purple-100 text-purple-700' : 'hover:bg-gray-100 text-gray-600'
               }`}>
             {icon}
-            <span className="text-[9px] mt-0.5">{label}</span>
+            <span className="text-[9px] mt-0.5" aria-hidden="true">{label}</span>
           </button>
         ))}
 
         <div className="w-px h-8 bg-gray-300 mx-1" />
 
         {/* Undo/Redo */}
-        <button onClick={handleUndo} disabled={historyIndex <= 0} className="p-2 rounded hover:bg-gray-100 disabled:opacity-30" title="Undo">
+        <button onClick={handleUndo} disabled={historyIndex <= 0} className="p-2 rounded hover:bg-gray-100 disabled:opacity-30" title="Undo" aria-label="Undo">
           {icons.undo}
         </button>
-        <button onClick={handleRedo} disabled={historyIndex >= history.length - 1} className="p-2 rounded hover:bg-gray-100 disabled:opacity-30" title="Redo">
+        <button onClick={handleRedo} disabled={historyIndex >= history.length - 1} className="p-2 rounded hover:bg-gray-100 disabled:opacity-30" title="Redo" aria-label="Redo">
           {icons.redo}
         </button>
 
         <div className="w-px h-8 bg-gray-300 mx-1" />
 
         {/* Zoom */}
-        <button onClick={() => setZoom(z => Math.max(0.5, z - 0.25))} disabled={zoom <= 0.5} className="p-1.5 rounded hover:bg-gray-100 disabled:opacity-30">
+        <button onClick={() => setZoom(z => Math.max(0.5, z - 0.25))} disabled={zoom <= 0.5} className="p-1.5 rounded hover:bg-gray-100 disabled:opacity-30" aria-label="Zoom out">
           {icons.zoomOut}
         </button>
-        <span className="text-xs w-12 text-center">{Math.round(zoom * 100)}%</span>
-        <button onClick={() => setZoom(z => Math.min(2, z + 0.25))} disabled={zoom >= 2} className="p-1.5 rounded hover:bg-gray-100 disabled:opacity-30">
+        <span className="text-xs w-12 text-center" role="status" aria-live="polite">{Math.round(zoom * 100)}%</span>
+        <button onClick={() => setZoom(z => Math.min(2, z + 0.25))} disabled={zoom >= 2} className="p-1.5 rounded hover:bg-gray-100 disabled:opacity-30" aria-label="Zoom in">
           {icons.zoomIn}
         </button>
       </div>
@@ -486,9 +488,11 @@ export function AdvancedPdfEditor({
           <div className="w-px h-6 bg-gray-300" />
 
           {/* Color picker */}
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-1" role="group" aria-label="Text color">
             {COLORS.slice(0, 6).map(c => (
               <button key={c.name} onClick={() => setActiveColor(c.value)}
+                aria-label={c.name}
+                aria-pressed={activeColor.r === c.value.r && activeColor.g === c.value.g && activeColor.b === c.value.b}
                 className={`w-5 h-5 rounded-full border-2 ${activeColor.r === c.value.r && activeColor.g === c.value.g && activeColor.b === c.value.b ? 'border-purple-500' : 'border-gray-300'}`}
                 style={{ backgroundColor: c.hex }} title={c.name} />
             ))}
@@ -498,12 +502,14 @@ export function AdvancedPdfEditor({
 
           {/* Font */}
           <select value={activeFont} onChange={e => setActiveFont(e.target.value)}
+            aria-label="Font family"
             className="border border-gray-300 rounded px-2 py-0.5 text-sm bg-white min-w-[100px]">
             {FONTS.map(f => <option key={f.name} value={f.value}>{f.name}</option>)}
           </select>
 
           {/* Size */}
           <select value={fontSize} onChange={e => setFontSize(Number(e.target.value))}
+            aria-label="Font size"
             className="border border-gray-300 rounded px-2 py-0.5 text-sm bg-white w-14">
             {FONT_SIZES.map(s => <option key={s} value={s}>{s}</option>)}
           </select>
@@ -512,10 +518,14 @@ export function AdvancedPdfEditor({
 
           {/* Bold/Italic */}
           <button onClick={() => setIsBold(!isBold)}
+            aria-pressed={isBold}
+            aria-label="Bold"
             className={`p-1.5 rounded ${isBold ? 'bg-purple-100 text-purple-700' : 'hover:bg-gray-200'}`} title="Bold">
             {icons.bold}
           </button>
           <button onClick={() => setIsItalic(!isItalic)}
+            aria-pressed={isItalic}
+            aria-label="Italic"
             className={`p-1.5 rounded ${isItalic ? 'bg-purple-100 text-purple-700' : 'hover:bg-gray-200'}`} title="Italic">
             {icons.italic}
           </button>
@@ -524,6 +534,7 @@ export function AdvancedPdfEditor({
 
           {/* Delete */}
           <button onClick={handleDeleteText} disabled={!selectedTextId}
+            aria-label="Delete text"
             className="p-1.5 rounded hover:bg-red-100 hover:text-red-600 disabled:opacity-30" title="Delete">
             {icons.delete}
           </button>
@@ -533,17 +544,21 @@ export function AdvancedPdfEditor({
       {/* Draw toolbar */}
       {activeTool === 'draw' && (
         <div className="bg-gray-50 border-b border-gray-200 px-3 py-1.5 flex items-center gap-2">
-          <span className="text-sm text-gray-600">Stroke:</span>
-          <select value={strokeWidth} onChange={e => setStrokeWidth(Number(e.target.value))}
+          <label htmlFor="stroke-width" className="text-sm text-gray-600">Stroke:</label>
+          <select id="stroke-width" value={strokeWidth} onChange={e => setStrokeWidth(Number(e.target.value))}
             className="border border-gray-300 rounded px-2 py-0.5 text-sm bg-white w-16">
             {[1, 2, 3, 4, 5, 8, 10, 15].map(w => <option key={w} value={w}>{w}px</option>)}
           </select>
           <div className="w-px h-6 bg-gray-300" />
-          {COLORS.slice(0, 6).map(c => (
-            <button key={c.name} onClick={() => setActiveColor(c.value)}
-              className={`w-5 h-5 rounded-full border-2 ${activeColor.r === c.value.r && activeColor.g === c.value.g && activeColor.b === c.value.b ? 'border-purple-500' : 'border-gray-300'}`}
-              style={{ backgroundColor: c.hex }} />
-          ))}
+          <div className="flex items-center gap-1" role="group" aria-label="Stroke color">
+            {COLORS.slice(0, 6).map(c => (
+              <button key={c.name} onClick={() => setActiveColor(c.value)}
+                aria-label={c.name}
+                aria-pressed={activeColor.r === c.value.r && activeColor.g === c.value.g && activeColor.b === c.value.b}
+                className={`w-5 h-5 rounded-full border-2 ${activeColor.r === c.value.r && activeColor.g === c.value.g && activeColor.b === c.value.b ? 'border-purple-500' : 'border-gray-300'}`}
+                style={{ backgroundColor: c.hex }} title={c.name} />
+            ))}
+          </div>
         </div>
       )}
 
@@ -698,7 +713,7 @@ export function AdvancedPdfEditor({
 
       {/* Bottom bar */}
       <div className="bg-white border-t border-gray-200 px-4 py-1.5 flex items-center justify-between text-sm">
-        <div className="flex items-center gap-3 text-gray-600">
+        <div className="flex items-center gap-3 text-gray-600" role="status" aria-live="polite">
           <span>{textEdits.size} edits</span>
           <span>•</span>
           <span>{annotations.length} annotations</span>
@@ -708,8 +723,10 @@ export function AdvancedPdfEditor({
           {totalPages > 1 && (
             <>
               <button onClick={() => onPageChange?.(Math.max(1, currentPage - 1))} disabled={currentPage === 1}
+                aria-label="Previous page"
                 className="px-2 py-0.5 hover:bg-gray-100 rounded disabled:opacity-30">←</button>
               <button onClick={() => onPageChange?.(Math.min(totalPages, currentPage + 1))} disabled={currentPage === totalPages}
+                aria-label="Next page"
                 className="px-2 py-0.5 hover:bg-gray-100 rounded disabled:opacity-30">→</button>
             </>
           )}
