@@ -117,16 +117,19 @@ function MegaDropdown({
   category, 
   isOpen, 
   onMouseEnter, 
-  onMouseLeave 
+  onMouseLeave,
+  onToggle,
 }: { 
   category: ToolCategory; 
   isOpen: boolean; 
   onMouseEnter: () => void;
   onMouseLeave: () => void;
+  onToggle: () => void;
 }) {
   const toolCount = category.tools.length;
   const gridCols = toolCount <= 4 ? 'grid-cols-1' : 'grid-cols-2';
   const width = toolCount <= 4 ? 'w-[280px]' : 'w-[480px]';
+  const dropdownId = `dropdown-${category.name.toLowerCase().replace(/\s+/g, '-')}`;
 
   return (
     <div 
@@ -135,7 +138,11 @@ function MegaDropdown({
       onMouseLeave={onMouseLeave}
     >
       <button
-        className={`flex items-center gap-1.5 px-3 py-2 text-sm font-medium rounded-lg transition-all duration-200 ${
+        onClick={onToggle}
+        aria-haspopup="menu"
+        aria-expanded={isOpen}
+        aria-controls={isOpen ? dropdownId : undefined}
+        className={`flex items-center gap-1.5 px-3 py-2 text-sm font-medium rounded-lg transition-all duration-200 focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:outline-none ${
           isOpen 
             ? 'bg-gray-100 text-primary-600' 
             : 'text-gray-700 hover:bg-gray-50 hover:text-primary-600'
@@ -156,7 +163,11 @@ function MegaDropdown({
       </button>
       
       {isOpen && (
-        <div className={`absolute top-full left-1/2 -translate-x-1/2 mt-2 ${width} bg-white rounded-2xl shadow-2xl border border-gray-100 p-4 z-50`}>
+        <div
+          id={dropdownId}
+          role="menu"
+          className={`absolute top-full left-1/2 -translate-x-1/2 mt-2 ${width} bg-white rounded-2xl shadow-2xl border border-gray-100 p-4 z-50`}
+        >
           <div className="flex items-center gap-3 mb-4 pb-3 border-b border-gray-100">
             <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${category.color} flex items-center justify-center text-white text-xs font-bold shadow-lg`}>
               {category.icon}
@@ -223,6 +234,20 @@ export function Header() {
     }, 150);
   };
 
+  const handleToggle = (name: string) => {
+    setOpenDropdown(openDropdown === name ? null : name);
+  };
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setOpenDropdown(null);
+      }
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
   return (
     <header className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-gray-200/80 shadow-sm" ref={headerRef}>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -237,11 +262,12 @@ export function Header() {
                 isOpen={openDropdown === category.name}
                 onMouseEnter={() => handleMouseEnter(category.name)}
                 onMouseLeave={handleMouseLeave}
+                onToggle={() => handleToggle(category.name)}
               />
             ))}
             <Link 
               href="/all-tools" 
-              className="flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-primary-600 hover:text-primary-700 rounded-lg hover:bg-primary-50 transition-colors ml-2"
+              className="flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-primary-600 hover:text-primary-700 rounded-lg hover:bg-primary-50 transition-colors ml-2 focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:outline-none"
             >
               <span>All Tools</span>
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -252,7 +278,9 @@ export function Header() {
 
           <button
             type="button"
-            className="lg:hidden p-2.5 text-gray-600 hover:bg-gray-100 rounded-xl transition-colors"
+            aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isMobileMenuOpen}
+            className="lg:hidden p-2.5 text-gray-600 hover:bg-gray-100 rounded-xl transition-colors focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:outline-none"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
             {isMobileMenuOpen ? (

@@ -7,11 +7,12 @@ import { CookieConsent } from '@/components/ads/CookieConsent';
 import { AdSenseScript } from '@/components/ads/AdSenseScript';
 import './globals.css';
 
+import { validateEnv } from '@/lib/utils/env';
+
 // Validate environment variables on startup
 if (typeof window === 'undefined') {
   // Only run on server-side
   try {
-    const { validateEnv } = require('@/lib/utils/env');
     validateEnv();
   } catch (error) {
     console.error('Environment validation failed:', error);
@@ -261,8 +262,14 @@ export default function RootLayout({
       <body
         className={`${inter.variable} font-sans antialiased bg-background text-foreground min-h-screen flex flex-col`}
       >
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-primary-600 focus:text-white focus:rounded-lg focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 transition-all"
+        >
+          Skip to content
+        </a>
         <Header />
-        <main className="flex-1">{children}</main>
+        <main id="main-content" className="flex-1">{children}</main>
         <Footer />
         <CookieConsent />
         <AdSenseScript />
