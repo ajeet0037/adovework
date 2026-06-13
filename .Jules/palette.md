@@ -1,0 +1,3 @@
+## 2026-06-13 - [Header & Layout Accessibility]
+**Learning:** Dropdowns that rely solely on `onMouseEnter`/`onMouseLeave` are inaccessible to keyboard and screen reader users. Implementing the ARIA Menu Button pattern (`aria-haspopup="menu"`, `aria-expanded`, `aria-controls`) and adding keyboard triggers (Click/Enter and Escape) is essential for inclusive navigation. Additionally, a "Skip to content" link is a critical first step for keyboard users to bypass repetitive navigation.
+**Action:** Always verify that complex navigation elements have appropriate ARIA roles, states, and keyboard listeners. Ensure the root layout includes a "Skip to content" link anchoring to the main content area.
