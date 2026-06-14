@@ -74,6 +74,7 @@ export function UrlUploadInput({
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
+          aria-hidden="true"
         >
           <path
             strokeLinecap="round"
@@ -97,6 +98,7 @@ export function UrlUploadInput({
             onChange={handleUrlChange}
             placeholder="https://example.com/image.jpg"
             disabled={disabled || isLoading}
+            autoFocus
             className={`
               w-full px-4 py-2 pr-10 border rounded-lg
               focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent
@@ -111,9 +113,10 @@ export function UrlUploadInput({
                 setUrl('');
                 setError(null);
               }}
+              aria-label="Clear URL"
               className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
             >
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
               </svg>
             </button>
@@ -134,9 +137,10 @@ export function UrlUploadInput({
             setUrl('');
             setError(null);
           }}
+          aria-label="Close URL input"
           className="px-3 py-2 text-gray-500 hover:text-gray-700"
         >
-          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
