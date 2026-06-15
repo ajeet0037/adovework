@@ -63,9 +63,12 @@ export function UrlUploadInput({
         type="button"
         onClick={() => setIsExpanded(true)}
         disabled={disabled}
+        aria-expanded={isExpanded}
+        aria-label="Paste image URL"
         className={`
           flex items-center gap-2 text-sm text-gray-600 hover:text-gray-900
           transition-colors disabled:opacity-50 disabled:cursor-not-allowed
+          focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:outline-none rounded-md
           ${className}
         `}
       >
@@ -74,6 +77,7 @@ export function UrlUploadInput({
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
+          aria-hidden="true"
         >
           <path
             strokeLinecap="round"
@@ -96,10 +100,11 @@ export function UrlUploadInput({
             value={url}
             onChange={handleUrlChange}
             placeholder="https://example.com/image.jpg"
+            autoFocus
             disabled={disabled || isLoading}
             className={`
               w-full px-4 py-2 pr-10 border rounded-lg
-              focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent
+              focus:outline-none focus:ring-2 focus-visible:ring-primary-500 focus:border-transparent
               disabled:bg-gray-100 disabled:cursor-not-allowed
               ${error ? 'border-red-300' : 'border-gray-300'}
             `}
@@ -111,9 +116,10 @@ export function UrlUploadInput({
                 setUrl('');
                 setError(null);
               }}
+              aria-label="Clear URL"
               className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
             >
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
               </svg>
             </button>
@@ -124,6 +130,7 @@ export function UrlUploadInput({
           disabled={!isUrlValid || isLoading || disabled}
           loading={isLoading}
           size="md"
+          aria-label="Load image from URL"
         >
           {isLoading ? 'Loading...' : 'Load'}
         </Button>
@@ -134,17 +141,18 @@ export function UrlUploadInput({
             setUrl('');
             setError(null);
           }}
+          aria-label="Close URL upload"
           className="px-3 py-2 text-gray-500 hover:text-gray-700"
         >
-          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </form>
 
       {error && (
-        <div className="flex items-start gap-2 text-sm text-red-600 bg-red-50 p-3 rounded-lg">
-          <svg className="w-4 h-4 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+        <div className="flex items-start gap-2 text-sm text-red-600 bg-red-50 p-3 rounded-lg" role="status" aria-live="polite">
+          <svg className="w-4 h-4 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
             <path
               fillRule="evenodd"
               d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"
