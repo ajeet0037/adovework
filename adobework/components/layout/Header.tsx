@@ -102,7 +102,7 @@ function Logo() {
   return (
     <Link href="/" className="flex items-center gap-2">
       <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-red-500 to-orange-500">
-        <svg className="h-5 w-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+        <svg className="h-5 w-5 text-white" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z"/>
           <path d="M14 2v6h6" fill="none" stroke="currentColor" strokeWidth="1.5"/>
         </svg>
@@ -140,6 +140,8 @@ function MegaDropdown({
             ? 'bg-gray-100 text-primary-600' 
             : 'text-gray-700 hover:bg-gray-50 hover:text-primary-600'
         }`}
+        aria-haspopup="true"
+        aria-expanded={isOpen}
       >
         <span className={`w-6 h-6 rounded-md bg-gradient-to-br ${category.color} text-white text-[10px] font-bold flex items-center justify-center`}>
           {category.icon}
@@ -150,6 +152,7 @@ function MegaDropdown({
           fill="none" 
           stroke="currentColor" 
           viewBox="0 0 24 24"
+          aria-hidden="true"
         >
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
         </svg>
@@ -244,7 +247,7 @@ export function Header() {
               className="flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-primary-600 hover:text-primary-700 rounded-lg hover:bg-primary-50 transition-colors ml-2"
             >
               <span>All Tools</span>
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
               </svg>
             </Link>
@@ -254,13 +257,15 @@ export function Header() {
             type="button"
             className="lg:hidden p-2.5 text-gray-600 hover:bg-gray-100 rounded-xl transition-colors"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={isMobileMenuOpen}
           >
             {isMobileMenuOpen ? (
-              <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
               </svg>
             ) : (
-              <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
               </svg>
             )}
@@ -278,6 +283,7 @@ export function Header() {
                       ? 'bg-gray-100 text-primary-600' 
                       : 'text-gray-700 hover:bg-gray-50'
                   }`}
+                  aria-expanded={mobileExpandedCategory === category.name}
                 >
                   <div className="flex items-center gap-3">
                     <div className={`w-8 h-8 rounded-lg bg-gradient-to-br ${category.color} flex items-center justify-center text-white text-[10px] font-bold`}>
@@ -291,6 +297,7 @@ export function Header() {
                     fill="none" 
                     stroke="currentColor" 
                     viewBox="0 0 24 24"
+                    aria-hidden="true"
                   >
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                   </svg>
@@ -320,7 +327,7 @@ export function Header() {
               onClick={() => setIsMobileMenuOpen(false)}
             >
               <span>View All Tools</span>
-              <svg className="w-4 h-4 ml-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-4 h-4 ml-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
               </svg>
             </Link>
