@@ -261,8 +261,16 @@ export default function RootLayout({
       <body
         className={`${inter.variable} font-sans antialiased bg-background text-foreground min-h-screen flex flex-col`}
       >
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-white focus:text-primary-600 focus:ring-2 focus:ring-primary-500 focus:rounded-lg focus:shadow-lg focus:outline-none font-medium transition-all"
+        >
+          Skip to content
+        </a>
         <Header />
-        <main className="flex-1">{children}</main>
+        <main id="main-content" className="flex-1 outline-none" tabIndex={-1}>
+          {children}
+        </main>
         <Footer />
         <CookieConsent />
         <AdSenseScript />
