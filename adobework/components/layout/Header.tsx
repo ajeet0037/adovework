@@ -135,6 +135,9 @@ function MegaDropdown({
       onMouseLeave={onMouseLeave}
     >
       <button
+        aria-haspopup="true"
+        aria-expanded={isOpen}
+        aria-controls={`dropdown-${category.name.toLowerCase().replace(/\s+/g, '-')}`}
         className={`flex items-center gap-1.5 px-3 py-2 text-sm font-medium rounded-lg transition-all duration-200 ${
           isOpen 
             ? 'bg-gray-100 text-primary-600' 
@@ -150,13 +153,16 @@ function MegaDropdown({
           fill="none" 
           stroke="currentColor" 
           viewBox="0 0 24 24"
+          aria-hidden="true"
         >
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
         </svg>
       </button>
       
-      {isOpen && (
-        <div className={`absolute top-full left-1/2 -translate-x-1/2 mt-2 ${width} bg-white rounded-2xl shadow-2xl border border-gray-100 p-4 z-50`}>
+      <div
+        id={`dropdown-${category.name.toLowerCase().replace(/\s+/g, '-')}`}
+        className={`absolute top-full left-1/2 -translate-x-1/2 mt-2 ${width} bg-white rounded-2xl shadow-2xl border border-gray-100 p-4 z-50 ${isOpen ? 'block' : 'hidden'}`}
+      >
           <div className="flex items-center gap-3 mb-4 pb-3 border-b border-gray-100">
             <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${category.color} flex items-center justify-center text-white text-xs font-bold shadow-lg`}>
               {category.icon}
@@ -186,8 +192,7 @@ function MegaDropdown({
               </Link>
             ))}
           </div>
-        </div>
-      )}
+      </div>
     </div>
   );
 }
@@ -252,27 +257,34 @@ export function Header() {
 
           <button
             type="button"
+            aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="mobile-menu"
             className="lg:hidden p-2.5 text-gray-600 hover:bg-gray-100 rounded-xl transition-colors"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
             {isMobileMenuOpen ? (
-              <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
               </svg>
             ) : (
-              <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
               </svg>
             )}
           </button>
         </div>
 
-        {isMobileMenuOpen && (
-          <nav className="lg:hidden border-t border-gray-200 py-4 max-h-[75vh] overflow-y-auto">
+        <nav
+          id="mobile-menu"
+          className={`lg:hidden border-t border-gray-200 py-4 max-h-[75vh] overflow-y-auto ${isMobileMenuOpen ? 'block' : 'hidden'}`}
+        >
             {toolCategories.map((category) => (
               <div key={category.name} className="mb-2">
                 <button
                   onClick={() => setMobileExpandedCategory(mobileExpandedCategory === category.name ? null : category.name)}
+                  aria-expanded={mobileExpandedCategory === category.name}
+                  aria-controls={`mobile-category-${category.name.toLowerCase().replace(/\s+/g, '-')}`}
                   className={`flex items-center justify-between w-full px-4 py-3 text-sm font-medium rounded-xl transition-colors ${
                     mobileExpandedCategory === category.name 
                       ? 'bg-gray-100 text-primary-600' 
@@ -291,12 +303,15 @@ export function Header() {
                     fill="none" 
                     stroke="currentColor" 
                     viewBox="0 0 24 24"
+                    aria-hidden="true"
                   >
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                   </svg>
                 </button>
-                {mobileExpandedCategory === category.name && (
-                  <div className="mt-2 ml-4 grid grid-cols-2 gap-1">
+                <div
+                  id={`mobile-category-${category.name.toLowerCase().replace(/\s+/g, '-')}`}
+                  className={`mt-2 ml-4 grid-cols-2 gap-1 ${mobileExpandedCategory === category.name ? 'grid' : 'hidden'}`}
+                >
                     {category.tools.map((tool) => (
                       <Link
                         key={tool.href}
@@ -310,8 +325,7 @@ export function Header() {
                         <span>{tool.label}</span>
                       </Link>
                     ))}
-                  </div>
-                )}
+                </div>
               </div>
             ))}
             <Link
@@ -325,7 +339,6 @@ export function Header() {
               </svg>
             </Link>
           </nav>
-        )}
       </div>
     </header>
   );
