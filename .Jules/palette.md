@@ -1,0 +1,3 @@
+## 2025-05-15 - ARIA Menu Button Pattern for Navigation
+**Learning:** For complex navigation components like Mega Menus and mobile toggles, conditional rendering (`{isOpen && <Menu />}`) can sometimes hinder assistive technology that expects the controlled element to exist in the DOM with a stable ID. Using CSS for visibility (`display: none` / `block`) combined with `aria-controls` and `aria-expanded` provides a more robust accessibility experience.
+**Action:** Prefer CSS-based visibility toggling for elements controlled by ARIA attributes to ensure target IDs remain valid and detectable in the accessibility tree.
