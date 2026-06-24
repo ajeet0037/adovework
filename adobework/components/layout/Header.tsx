@@ -117,16 +117,19 @@ function MegaDropdown({
   category, 
   isOpen, 
   onMouseEnter, 
-  onMouseLeave 
+  onMouseLeave,
+  onClick
 }: { 
   category: ToolCategory; 
   isOpen: boolean; 
   onMouseEnter: () => void;
   onMouseLeave: () => void;
+  onClick: () => void;
 }) {
   const toolCount = category.tools.length;
   const gridCols = toolCount <= 4 ? 'grid-cols-1' : 'grid-cols-2';
   const width = toolCount <= 4 ? 'w-[280px]' : 'w-[480px]';
+  const menuId = `menu-${category.name.toLowerCase().replace(/\s+/g, '-')}`;
 
   return (
     <div 
@@ -135,6 +138,10 @@ function MegaDropdown({
       onMouseLeave={onMouseLeave}
     >
       <button
+        onClick={onClick}
+        aria-haspopup="true"
+        aria-expanded={isOpen}
+        aria-controls={menuId}
         className={`flex items-center gap-1.5 px-3 py-2 text-sm font-medium rounded-lg transition-all duration-200 ${
           isOpen 
             ? 'bg-gray-100 text-primary-600' 
@@ -156,7 +163,10 @@ function MegaDropdown({
       </button>
       
       {isOpen && (
-        <div className={`absolute top-full left-1/2 -translate-x-1/2 mt-2 ${width} bg-white rounded-2xl shadow-2xl border border-gray-100 p-4 z-50`}>
+        <div
+          id={menuId}
+          className={`absolute top-full left-1/2 -translate-x-1/2 mt-2 ${width} bg-white rounded-2xl shadow-2xl border border-gray-100 p-4 z-50`}
+        >
           <div className="flex items-center gap-3 mb-4 pb-3 border-b border-gray-100">
             <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${category.color} flex items-center justify-center text-white text-xs font-bold shadow-lg`}>
               {category.icon}
@@ -237,6 +247,7 @@ export function Header() {
                 isOpen={openDropdown === category.name}
                 onMouseEnter={() => handleMouseEnter(category.name)}
                 onMouseLeave={handleMouseLeave}
+                onClick={() => setOpenDropdown(openDropdown === category.name ? null : category.name)}
               />
             ))}
             <Link 
@@ -252,6 +263,9 @@ export function Header() {
 
           <button
             type="button"
+            aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="mobile-menu"
             className="lg:hidden p-2.5 text-gray-600 hover:bg-gray-100 rounded-xl transition-colors"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
@@ -268,7 +282,10 @@ export function Header() {
         </div>
 
         {isMobileMenuOpen && (
-          <nav className="lg:hidden border-t border-gray-200 py-4 max-h-[75vh] overflow-y-auto">
+          <nav
+            id="mobile-menu"
+            className="lg:hidden border-t border-gray-200 py-4 max-h-[75vh] overflow-y-auto"
+          >
             {toolCategories.map((category) => (
               <div key={category.name} className="mb-2">
                 <button
