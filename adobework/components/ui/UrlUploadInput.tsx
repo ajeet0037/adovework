@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useId, useRef, useEffect } from 'react';
 import { fetchImageFromUrl, isUrlUploadError, isValidUrl } from '@/lib/utils/urlUpload';
 import { Button } from './Button';
 
@@ -25,6 +25,20 @@ export function UrlUploadInput({
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [isExpanded, setIsExpanded] = useState(false);
+
+  const inputId = useId();
+  const inputRef = useRef<HTMLInputElement>(null);
+  const toggleButtonRef = useRef<HTMLButtonElement>(null);
+  const wasExpanded = useRef(false);
+
+  useEffect(() => {
+    if (isExpanded && !wasExpanded.current) {
+      inputRef.current?.focus();
+    } else if (!isExpanded && wasExpanded.current) {
+      toggleButtonRef.current?.focus();
+    }
+    wasExpanded.current = isExpanded;
+  }, [isExpanded]);
 
   const handleSubmit = useCallback(async (e: React.FormEvent) => {
     e.preventDefault();
@@ -60,9 +74,12 @@ export function UrlUploadInput({
   if (!isExpanded) {
     return (
       <button
+        ref={toggleButtonRef}
         type="button"
         onClick={() => setIsExpanded(true)}
         disabled={disabled}
+        aria-expanded="false"
+        aria-controls={inputId}
         className={`
           flex items-center gap-2 text-sm text-gray-600 hover:text-gray-900
           transition-colors disabled:opacity-50 disabled:cursor-not-allowed
@@ -74,6 +91,7 @@ export function UrlUploadInput({
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
+          aria-hidden="true"
         >
           <path
             strokeLinecap="round"
@@ -89,13 +107,15 @@ export function UrlUploadInput({
 
   return (
     <div className={`space-y-2 ${className}`}>
-      <form onSubmit={handleSubmit} className="flex gap-2">
+      <form onSubmit={handleSubmit} className="flex gap-2" id={inputId}>
         <div className="flex-1 relative">
           <input
+            ref={inputRef}
             type="url"
             value={url}
             onChange={handleUrlChange}
             placeholder="https://example.com/image.jpg"
+            aria-label="Image URL"
             disabled={disabled || isLoading}
             className={`
               w-full px-4 py-2 pr-10 border rounded-lg
@@ -110,10 +130,12 @@ export function UrlUploadInput({
               onClick={() => {
                 setUrl('');
                 setError(null);
+                inputRef.current?.focus();
               }}
+              aria-label="Clear URL"
               className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
             >
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
               </svg>
             </button>
@@ -134,17 +156,18 @@ export function UrlUploadInput({
             setUrl('');
             setError(null);
           }}
+          aria-label="Close URL upload"
           className="px-3 py-2 text-gray-500 hover:text-gray-700"
         >
-          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </form>
 
       {error && (
-        <div className="flex items-start gap-2 text-sm text-red-600 bg-red-50 p-3 rounded-lg">
-          <svg className="w-4 h-4 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+        <div className="flex items-start gap-2 text-sm text-red-600 bg-red-50 p-3 rounded-lg" role="alert">
+          <svg className="w-4 h-4 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
             <path
               fillRule="evenodd"
               d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"

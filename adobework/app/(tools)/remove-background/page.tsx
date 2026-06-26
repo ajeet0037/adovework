@@ -2,6 +2,7 @@
 
 import { useState, useRef, useCallback, useEffect } from 'react';
 import { FileDropzone } from '@/components/ui/FileDropzone';
+import { UrlUploadInput } from '@/components/ui/UrlUploadInput';
 import { Button } from '@/components/ui/Button';
 import { ProgressBar } from '@/components/ui/ProgressBar';
 import {
@@ -234,6 +235,17 @@ export default function RemoveBackgroundPage() {
                 maxFiles={1}
                 onFilesSelected={handleFileSelect}
               />
+              <div className="flex flex-col items-center gap-4">
+                <div className="w-full flex items-center gap-4 px-8">
+                  <div className="flex-1 h-px bg-gray-200"></div>
+                  <span className="text-xs font-medium text-gray-400 uppercase">OR</span>
+                  <div className="flex-1 h-px bg-gray-200"></div>
+                </div>
+                <UrlUploadInput
+                  onFileLoaded={(file) => handleFileSelect([file])}
+                  maxFileSize={50 * 1024 * 1024}
+                />
+              </div>
               <div className="text-center text-sm text-gray-500">
                 <p>🔒 Your images are processed locally - nothing is uploaded to any server</p>
               </div>
