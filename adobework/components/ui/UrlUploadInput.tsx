@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useId, useRef, useEffect } from 'react';
 import { fetchImageFromUrl, isUrlUploadError, isValidUrl } from '@/lib/utils/urlUpload';
 import { Button } from './Button';
 
@@ -21,10 +21,22 @@ export function UrlUploadInput({
   disabled = false,
   className = '',
 }: UrlUploadInputProps) {
+  const inputId = useId();
   const [url, setUrl] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [isExpanded, setIsExpanded] = useState(false);
+
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const wasExpandedRef = useRef(isExpanded);
+
+  // Focus management: restore focus to trigger when collapsed
+  useEffect(() => {
+    if (wasExpandedRef.current && !isExpanded) {
+      triggerRef.current?.focus();
+    }
+    wasExpandedRef.current = isExpanded;
+  }, [isExpanded]);
 
   const handleSubmit = useCallback(async (e: React.FormEvent) => {
     e.preventDefault();
@@ -60,9 +72,11 @@ export function UrlUploadInput({
   if (!isExpanded) {
     return (
       <button
+        ref={triggerRef}
         type="button"
         onClick={() => setIsExpanded(true)}
         disabled={disabled}
+        aria-expanded={false}
         className={`
           flex items-center gap-2 text-sm text-gray-600 hover:text-gray-900
           transition-colors disabled:opacity-50 disabled:cursor-not-allowed
@@ -92,11 +106,13 @@ export function UrlUploadInput({
       <form onSubmit={handleSubmit} className="flex gap-2">
         <div className="flex-1 relative">
           <input
+            id={inputId}
             type="url"
             value={url}
             onChange={handleUrlChange}
             placeholder="https://example.com/image.jpg"
             disabled={disabled || isLoading}
+            autoFocus
             className={`
               w-full px-4 py-2 pr-10 border rounded-lg
               focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent
@@ -107,6 +123,7 @@ export function UrlUploadInput({
           {url && (
             <button
               type="button"
+              aria-label="Clear URL"
               onClick={() => {
                 setUrl('');
                 setError(null);
@@ -129,6 +146,7 @@ export function UrlUploadInput({
         </Button>
         <button
           type="button"
+          aria-label="Close URL input"
           onClick={() => {
             setIsExpanded(false);
             setUrl('');
