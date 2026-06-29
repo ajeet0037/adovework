@@ -100,9 +100,9 @@ const toolCategories: ToolCategory[] = [
 // Logo Component - Simplified for faster render
 function Logo() {
   return (
-    <Link href="/" className="flex items-center gap-2">
+    <Link href="/" className="flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-lg">
       <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-red-500 to-orange-500">
-        <svg className="h-5 w-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+        <svg className="h-5 w-5 text-white" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z"/>
           <path d="M14 2v6h6" fill="none" stroke="currentColor" strokeWidth="1.5"/>
         </svg>
@@ -135,7 +135,10 @@ function MegaDropdown({
       onMouseLeave={onMouseLeave}
     >
       <button
-        className={`flex items-center gap-1.5 px-3 py-2 text-sm font-medium rounded-lg transition-all duration-200 ${
+        type="button"
+        aria-haspopup="true"
+        aria-expanded={isOpen}
+        className={`flex items-center gap-1.5 px-3 py-2 text-sm font-medium rounded-lg transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 ${
           isOpen 
             ? 'bg-gray-100 text-primary-600' 
             : 'text-gray-700 hover:bg-gray-50 hover:text-primary-600'
@@ -252,7 +255,9 @@ export function Header() {
 
           <button
             type="button"
-            className="lg:hidden p-2.5 text-gray-600 hover:bg-gray-100 rounded-xl transition-colors"
+            aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isMobileMenuOpen}
+            className="lg:hidden p-2.5 text-gray-600 hover:bg-gray-100 rounded-xl transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
             {isMobileMenuOpen ? (
@@ -273,7 +278,8 @@ export function Header() {
               <div key={category.name} className="mb-2">
                 <button
                   onClick={() => setMobileExpandedCategory(mobileExpandedCategory === category.name ? null : category.name)}
-                  className={`flex items-center justify-between w-full px-4 py-3 text-sm font-medium rounded-xl transition-colors ${
+                  aria-expanded={mobileExpandedCategory === category.name}
+                  className={`flex items-center justify-between w-full px-4 py-3 text-sm font-medium rounded-xl transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-500 ${
                     mobileExpandedCategory === category.name 
                       ? 'bg-gray-100 text-primary-600' 
                       : 'text-gray-700 hover:bg-gray-50'
@@ -301,7 +307,7 @@ export function Header() {
                       <Link
                         key={tool.href}
                         href={tool.href}
-                        className="flex items-center gap-2 px-3 py-2.5 text-sm text-gray-600 hover:bg-gray-50 rounded-lg transition-colors"
+                        className="flex items-center gap-2 px-3 py-2.5 text-sm text-gray-600 hover:bg-gray-50 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
                         onClick={() => setIsMobileMenuOpen(false)}
                       >
                         <span className="w-6 h-6 rounded bg-gray-100 text-gray-500 text-[10px] font-semibold flex items-center justify-center">
