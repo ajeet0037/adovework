@@ -100,11 +100,19 @@ const toolCategories: ToolCategory[] = [
 // Logo Component - Simplified for faster render
 function Logo() {
   return (
-    <Link href="/" className="flex items-center gap-2">
+    <Link
+      href="/"
+      className="flex items-center gap-2 rounded-lg focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:outline-none transition-shadow"
+    >
       <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-red-500 to-orange-500">
-        <svg className="h-5 w-5 text-white" fill="currentColor" viewBox="0 0 24 24">
-          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z"/>
-          <path d="M14 2v6h6" fill="none" stroke="currentColor" strokeWidth="1.5"/>
+        <svg
+          className="h-5 w-5 text-white"
+          fill="currentColor"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z" />
+          <path d="M14 2v6h6" fill="none" stroke="currentColor" strokeWidth="1.5" />
         </svg>
       </div>
       <span className="text-lg font-bold text-gray-900">AdobeWork</span>
@@ -135,21 +143,27 @@ function MegaDropdown({
       onMouseLeave={onMouseLeave}
     >
       <button
-        className={`flex items-center gap-1.5 px-3 py-2 text-sm font-medium rounded-lg transition-all duration-200 ${
-          isOpen 
-            ? 'bg-gray-100 text-primary-600' 
+        aria-haspopup="true"
+        aria-expanded={isOpen}
+        className={`flex items-center gap-1.5 px-3 py-2 text-sm font-medium rounded-lg transition-all duration-200 focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:outline-none ${
+          isOpen
+            ? 'bg-gray-100 text-primary-600'
             : 'text-gray-700 hover:bg-gray-50 hover:text-primary-600'
         }`}
       >
-        <span className={`w-6 h-6 rounded-md bg-gradient-to-br ${category.color} text-white text-[10px] font-bold flex items-center justify-center`}>
+        <span
+          className={`w-6 h-6 rounded-md bg-gradient-to-br ${category.color} text-white text-[10px] font-bold flex items-center justify-center`}
+          aria-hidden="true"
+        >
           {category.icon}
         </span>
         <span>{category.name}</span>
-        <svg 
-          className={`w-3.5 h-3.5 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} 
-          fill="none" 
-          stroke="currentColor" 
+        <svg
+          className={`w-3.5 h-3.5 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
+          fill="none"
+          stroke="currentColor"
           viewBox="0 0 24 24"
+          aria-hidden="true"
         >
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
         </svg>
@@ -252,16 +266,40 @@ export function Header() {
 
           <button
             type="button"
-            className="lg:hidden p-2.5 text-gray-600 hover:bg-gray-100 rounded-xl transition-colors"
+            aria-label="Toggle mobile menu"
+            aria-expanded={isMobileMenuOpen}
+            className="lg:hidden p-2.5 text-gray-600 hover:bg-gray-100 rounded-xl transition-colors focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:outline-none"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
             {isMobileMenuOpen ? (
-              <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+              <svg
+                className="h-6 w-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M6 18L18 6M6 6l12 12"
+                />
               </svg>
             ) : (
-              <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+              <svg
+                className="h-6 w-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M4 6h16M4 12h16M4 18h16"
+                />
               </svg>
             )}
           </button>
