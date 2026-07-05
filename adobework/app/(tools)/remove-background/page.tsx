@@ -2,6 +2,7 @@
 
 import { useState, useRef, useCallback, useEffect } from 'react';
 import { FileDropzone } from '@/components/ui/FileDropzone';
+import { UrlUploadInput } from '@/components/ui/UrlUploadInput';
 import { Button } from '@/components/ui/Button';
 import { ProgressBar } from '@/components/ui/ProgressBar';
 import {
@@ -47,30 +48,7 @@ export default function RemoveBackgroundPage() {
     };
   }, []);
 
-  const handleFileSelect = useCallback(async (files: File[]) => {
-    if (files.length === 0) return;
-
-    const selectedFile = files[0];
-    setFile(selectedFile);
-    setError(null);
-    setForegroundBlob(null);
-    setForegroundPreview(null);
-    setResultBlob(null);
-    setResultPreview(null);
-
-    // Create preview
-    const url = URL.createObjectURL(selectedFile);
-    setPreview(url);
-
-    // Get dimensions
-    const dims = await getImageDimensionsFromBlob(selectedFile);
-    setDimensions(dims);
-
-    // Auto-start background removal
-    await processBackgroundRemoval(selectedFile);
-  }, []);
-
-  const processBackgroundRemoval = async (imageFile: File) => {
+  const processBackgroundRemoval = useCallback(async (imageFile: File) => {
     setStage('loading-model');
     setProgress(0);
     setProgressMessage('Loading AI model...');
@@ -103,7 +81,30 @@ export default function RemoveBackgroundPage() {
       setError(err instanceof Error ? err.message : 'Failed to remove background');
       setStage('idle');
     }
-  };
+  }, []);
+
+  const handleFileSelect = useCallback(async (files: File[]) => {
+    if (files.length === 0) return;
+
+    const selectedFile = files[0];
+    setFile(selectedFile);
+    setError(null);
+    setForegroundBlob(null);
+    setForegroundPreview(null);
+    setResultBlob(null);
+    setResultPreview(null);
+
+    // Create preview
+    const url = URL.createObjectURL(selectedFile);
+    setPreview(url);
+
+    // Get dimensions
+    const dims = await getImageDimensionsFromBlob(selectedFile);
+    setDimensions(dims);
+
+    // Auto-start background removal
+    await processBackgroundRemoval(selectedFile);
+  }, [processBackgroundRemoval]);
 
   const applyBackground = useCallback(async () => {
     if (!foregroundBlob) return;
@@ -173,7 +174,7 @@ export default function RemoveBackgroundPage() {
     if (foregroundBlob && stage === 'complete') {
       applyBackground();
     }
-  }, [backgroundSettings]);
+  }, [backgroundSettings, foregroundBlob, stage, applyBackground]);
 
   const handleDownload = () => {
     if (resultBlob && file) {
@@ -227,14 +228,31 @@ export default function RemoveBackgroundPage() {
 
         <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
           {!file ? (
-            <div className="space-y-4">
+            <div className="space-y-6">
               <FileDropzone
                 acceptedFormats={['.jpg', '.jpeg', '.png', '.webp']}
                 maxFileSize={50 * 1024 * 1024}
                 maxFiles={1}
                 onFilesSelected={handleFileSelect}
               />
-              <div className="text-center text-sm text-gray-500">
+
+              <div className="relative">
+                <div className="absolute inset-0 flex items-center" aria-hidden="true">
+                  <div className="w-full border-t border-gray-200"></div>
+                </div>
+                <div className="relative flex justify-center text-sm">
+                  <span className="px-2 bg-white text-gray-500 font-medium">OR</span>
+                </div>
+              </div>
+
+              <div className="flex justify-center">
+                <UrlUploadInput
+                  onFileLoaded={(file) => handleFileSelect([file])}
+                  className="max-w-md w-full"
+                />
+              </div>
+
+              <div className="text-center text-sm text-gray-500 pt-2">
                 <p>🔒 Your images are processed locally - nothing is uploaded to any server</p>
               </div>
             </div>
