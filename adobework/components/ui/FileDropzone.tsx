@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import React, { useCallback, useState, useRef } from 'react';
-import { validateFile, validateFiles, FileValidationResult } from '@/lib/utils/fileValidation';
+import React, { useCallback, useState, useRef } from "react";
+import { validateFiles } from "@/lib/utils/fileValidation";
 
 export interface FileDropzoneProps {
   acceptedFormats: string[];
@@ -22,13 +22,13 @@ export function FileDropzone({
   maxFiles = 1,
   onFilesSelected,
   disabled = false,
-  className = '',
+  className = "",
 }: FileDropzoneProps) {
   const [isDragActive, setIsDragActive] = useState(false);
   const [validationErrors, setValidationErrors] = useState<string[]>([]);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const formatAcceptString = acceptedFormats.join(',');
+  const formatAcceptString = acceptedFormats.join(",");
   const isMultiple = maxFiles > 1;
 
   const handleFiles = useCallback(
@@ -36,7 +36,7 @@ export function FileDropzone({
       if (!files || files.length === 0) return;
 
       const fileArray = Array.from(files);
-      
+
       // Validate files
       const validationResult = validateFiles(fileArray, {
         acceptedFormats,
@@ -51,11 +51,11 @@ export function FileDropzone({
 
       // Clear any previous errors
       setValidationErrors([]);
-      
+
       // Pass valid files to parent
       onFilesSelected(fileArray);
     },
-    [acceptedFormats, maxFileSize, maxFiles, onFilesSelected]
+    [acceptedFormats, maxFileSize, maxFiles, onFilesSelected],
   );
 
   const handleDragEnter = useCallback(
@@ -66,7 +66,7 @@ export function FileDropzone({
         setIsDragActive(true);
       }
     },
-    [disabled]
+    [disabled],
   );
 
   const handleDragLeave = useCallback((e: React.DragEvent<HTMLDivElement>) => {
@@ -83,7 +83,7 @@ export function FileDropzone({
         setIsDragActive(true);
       }
     },
-    [disabled]
+    [disabled],
   );
 
   const handleDrop = useCallback(
@@ -97,7 +97,7 @@ export function FileDropzone({
       const { files } = e.dataTransfer;
       handleFiles(files);
     },
-    [disabled, handleFiles]
+    [disabled, handleFiles],
   );
 
   const handleClick = useCallback(() => {
@@ -111,34 +111,38 @@ export function FileDropzone({
       handleFiles(e.target.files);
       // Reset input value to allow selecting the same file again
       if (inputRef.current) {
-        inputRef.current.value = '';
+        inputRef.current.value = "";
       }
     },
-    [handleFiles]
+    [handleFiles],
   );
 
   const formatFileSize = (bytes: number): string => {
-    if (bytes === 0) return '0 Bytes';
+    if (bytes === 0) return "0 Bytes";
     const k = 1024;
-    const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+    const sizes = ["Bytes", "KB", "MB", "GB"];
     const i = Math.floor(Math.log(bytes) / Math.log(k));
-    return parseFloat((bytes / Math.pow(k, i)).toFixed(0)) + ' ' + sizes[i];
+    return parseFloat((bytes / Math.pow(k, i)).toFixed(0)) + " " + sizes[i];
   };
 
   const formatsDisplay = acceptedFormats
-    .map((f) => f.toUpperCase().replace('.', ''))
-    .join(', ');
+    .map((f) => f.toUpperCase().replace(".", ""))
+    .join(", ");
 
   return (
     <div className={className}>
       <div
         role="button"
         tabIndex={disabled ? -1 : 0}
-        aria-label={`Drop zone for ${formatsDisplay} files`}
+        aria-label={`Drop zone for ${formatsDisplay} files. ${
+          disabled
+            ? "Disabled."
+            : `Drag and drop ${isMultiple ? "files" : "a file"} here, or press enter to browse.`
+        } Maximum size: ${formatFileSize(maxFileSize)}.${isMultiple ? ` Maximum files: ${maxFiles}.` : ""}`}
         aria-disabled={disabled}
         onClick={handleClick}
         onKeyDown={(e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
+          if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
             handleClick();
           }
@@ -152,12 +156,13 @@ export function FileDropzone({
           w-full min-h-[200px] p-8
           border-2 border-dashed rounded-xl
           transition-all duration-200 ease-in-out
+          focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 focus-visible:outline-none
           ${
             disabled
-              ? 'border-gray-200 bg-gray-50 cursor-not-allowed opacity-60'
+              ? "border-gray-200 bg-gray-50 cursor-not-allowed opacity-60"
               : isDragActive
-              ? 'border-primary-500 bg-primary-50 scale-[1.02]'
-              : 'border-gray-300 bg-white hover:border-primary-400 hover:bg-gray-50 cursor-pointer'
+                ? "border-primary-500 bg-primary-50 scale-[1.02]"
+                : "border-gray-300 bg-white hover:border-primary-400 hover:bg-gray-50 cursor-pointer"
           }
         `}
       >
@@ -165,12 +170,12 @@ export function FileDropzone({
         <div
           className={`
             mb-4 p-4 rounded-full
-            ${isDragActive ? 'bg-primary-100' : 'bg-gray-100'}
+            ${isDragActive ? "bg-primary-100" : "bg-gray-100"}
             transition-colors duration-200
           `}
         >
           <svg
-            className={`w-8 h-8 ${isDragActive ? 'text-primary-600' : 'text-gray-400'}`}
+            className={`w-8 h-8 ${isDragActive ? "text-primary-600" : "text-gray-400"}`}
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
@@ -189,11 +194,13 @@ export function FileDropzone({
         <div className="text-center">
           <p className="text-lg font-medium text-gray-700">
             {isDragActive ? (
-              'Drop your files here'
+              "Drop your files here"
             ) : (
               <>
-                Drag & drop {isMultiple ? 'files' : 'a file'} here, or{' '}
-                <span className="text-primary-600 hover:text-primary-700">browse</span>
+                Drag & drop {isMultiple ? "files" : "a file"} here, or{" "}
+                <span className="text-primary-600 hover:text-primary-700">
+                  browse
+                </span>
               </>
             )}
           </p>
@@ -221,7 +228,10 @@ export function FileDropzone({
 
       {/* Validation Errors */}
       {validationErrors.length > 0 && (
-        <div className="mt-4 p-4 bg-red-50 border border-red-200 rounded-lg" role="alert">
+        <div
+          className="mt-4 p-4 bg-red-50 border border-red-200 rounded-lg"
+          role="alert"
+        >
           <div className="flex items-start">
             <svg
               className="w-5 h-5 text-red-500 mt-0.5 mr-2 flex-shrink-0"
@@ -237,7 +247,9 @@ export function FileDropzone({
             </svg>
             <div>
               <h4 className="text-sm font-medium text-red-800">
-                {validationErrors.length === 1 ? 'Validation Error' : 'Validation Errors'}
+                {validationErrors.length === 1
+                  ? "Validation Error"
+                  : "Validation Errors"}
               </h4>
               <ul className="mt-1 text-sm text-red-700 list-disc list-inside">
                 {validationErrors.map((error, index) => (
