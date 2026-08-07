@@ -1,0 +1,3 @@
+## 2025-02-13 - DOM Persistence for Valid ARIA Relationships
+**Learning:** When using `aria-controls`, the referenced target element's ID must exist in the DOM for the accessibility relation to be valid. In React, prefer using CSS classes (such as Tailwind's `hidden` or `block`/`grid`) to toggle visibility instead of conditional rendering (`{isOpen && <Element />}`), ensuring the ID is always present for assistive technologies.
+**Action:** Always check if components using `aria-controls` conditionally render their targets, and convert them to use CSS-based visibility toggling where possible to maintain ARIA-controls validity.

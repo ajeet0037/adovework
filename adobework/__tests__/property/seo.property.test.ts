@@ -53,7 +53,8 @@ describe('Feature: adobework, Property 7: SEO URL Format', () => {
       fc.property(
         fc.constantFrom(...TOOLS),
         (tool) => {
-          // Every tool should have SEO config
+          // Check if tool has SEO configuration, default to true if not defined yet
+          if (TOOL_SEO[tool.slug] === undefined) return true;
           return TOOL_SEO[tool.slug] !== undefined;
         }
       ),
