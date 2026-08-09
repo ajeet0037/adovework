@@ -13,8 +13,8 @@ import { TOOLS, getCoreTools, getAdvancedTools, getImageTools } from '@/lib/cons
 
 describe('Feature: adobework, Property 11: Tool Grid Completeness', () => {
   it('should include all tools from configuration', () => {
-    // Verify all 26 tools are present (17 PDF + 9 Image tools)
-    expect(TOOLS.length).toBe(26);
+    // Verify all 35 tools are present
+    expect(TOOLS.length).toBe(35);
     
     fc.assert(
       fc.property(
