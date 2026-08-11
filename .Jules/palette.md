@@ -1,0 +1,3 @@
+## 2026-01-20 - Accordion Screen-Reader Accessibility Pattern
+**Learning:** For interactive accordion components (such as FAQs), using React's `useId` hook to generate stable unique IDs is essential for creating robust ARIA relationships. Linking the trigger button (`aria-controls`) with the content region (`id`, `role="region"`, `aria-labelledby`) ensures screen readers announce the collapsible section correctly. Additionally, visual decorations (like the accordion chevron SVG) must have `aria-hidden="true"` to prevent screen readers from announcing redundant elements.
+**Action:** Always utilize the `useId` hook to link triggers and regions dynamically, and hide visual icon decorators in all interactive collapsible UI components.

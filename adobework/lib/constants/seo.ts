@@ -656,6 +656,114 @@ export const TOOL_SEO: Record<string, ToolPageMeta> = {
       },
     ],
   },
+  'ocr-pdf': {
+    title: 'OCR PDF Online - Extract Text from Scanned PDFs | AdobeWork',
+    description: 'Extract text from scanned PDF documents and images online for free using AI. Accurate OCR text extraction tool with preserved layout. No registration.',
+    keywords: ['ocr pdf', 'extract text from pdf', 'scanned pdf to text', 'free ocr converter'],
+    h1: 'Extract Text from Scanned PDFs with OCR',
+    faqs: [
+      {
+        question: 'How do I perform OCR on a PDF?',
+        answer: 'Upload your scanned PDF or image, select the OCR option, click Extract, and download your search-ready text or PDF file instantly.',
+      },
+    ],
+  },
+  'repair-pdf': {
+    title: 'Repair PDF Online - Fix Corrupted PDF Files | AdobeWork',
+    description: 'Repair corrupted or damaged PDF documents online for free. Recover lost data and content from broken PDF files with our advanced and reliable repairing tool.',
+    keywords: ['repair pdf', 'fix broken pdf', 'recover pdf file', 'corrupted pdf repair'],
+    h1: 'Repair Corrupted PDF Files Online Free',
+    faqs: [
+      {
+        question: 'Can you repair any corrupted PDF file?',
+        answer: 'AdobeWork uses advanced recovery algorithms to rebuild broken PDF structures, allowing you to salvage and download as much content as possible.',
+      },
+    ],
+  },
+  'compare-pdf': {
+    title: 'Compare PDF Documents Online - Find Differences | AdobeWork',
+    description: 'Compare two PDF documents online for free. Find all differences in text, layout, and content with side-by-side comparison and highlighted changes.',
+    keywords: ['compare pdf', 'pdf difference checker', 'find pdf differences'],
+    h1: 'Compare PDF Documents Online Free',
+    faqs: [
+      {
+        question: 'How do I compare two PDF documents?',
+        answer: 'Upload both PDF files, click Compare, and our tool will generate a detailed visual report highlighting all differences between the documents.',
+      },
+    ],
+  },
+  'scan-to-pdf': {
+    title: 'Scan to PDF Online - Turn Images into PDF Free | AdobeWork',
+    description: 'Scan documents using your camera or upload images to convert them to clean, professional PDF files online. Fast, secure, and completely free of charge.',
+    keywords: ['scan to pdf', 'camera to pdf', 'image to pdf converter'],
+    h1: 'Scan Documents to PDF Online Free',
+    faqs: [
+      {
+        question: 'How do I scan a document to PDF?',
+        answer: 'Capture photos of your document with your phone camera or upload images, arrange them, and click Scan to PDF to generate a high-quality PDF.',
+      },
+    ],
+  },
+  'crop-pdf': {
+    title: 'Crop PDF Pages - Cut PDF Margins Online Free | AdobeWork',
+    description: 'Crop PDF pages online for free. Easily adjust margins, select crop regions, and resize page dimensions with our fast and secure PDF cropping tool.',
+    keywords: ['crop pdf', 'cut pdf margins', 'resize pdf pages', 'pdf cropper'],
+    h1: 'Crop PDF Pages Online Free',
+    faqs: [
+      {
+        question: 'How do I crop pages in a PDF?',
+        answer: 'Upload your PDF document, draw a crop box over the desired page region, apply to all pages or specific pages, and download your cropped PDF.',
+      },
+    ],
+  },
+  'page-numbers': {
+    title: 'Add Page Numbers to PDF Online - Free PDF Tool | AdobeWork',
+    description: 'Add page numbers to PDF documents online for free. Customize numbering position, font, format, and starting page with our secure, easy-to-use tool.',
+    keywords: ['add page numbers to pdf', 'pdf numbering', 'page numbers'],
+    h1: 'Add Page Numbers to PDF Online Free',
+    faqs: [
+      {
+        question: 'How do I add page numbers to my PDF?',
+        answer: 'Upload your PDF, select where to position the numbers (header or footer), choose a style and format, and click Add to download the numbered PDF.',
+      },
+    ],
+  },
+  'redact-pdf': {
+    title: 'Redact PDF - Black Out Sensitive Info Online | AdobeWork',
+    description: 'Permanently remove or black out sensitive information in PDF documents online for free. Securely redact private text and images before sharing files.',
+    keywords: ['redact pdf', 'black out pdf', 'hide pdf text', 'secure document'],
+    h1: 'Redact and Black Out PDF Online Free',
+    faqs: [
+      {
+        question: 'Is PDF redaction permanent and secure?',
+        answer: 'Yes, AdobeWork completely flattens and purges the redacted content from the document\'s metadata, ensuring the hidden information is unrecoverable.',
+      },
+    ],
+  },
+  'pdf-to-pdfa': {
+    title: 'PDF to PDF/A Converter - Free Online PDF/A Tool | AdobeWork',
+    description: 'Convert PDF files to PDF/A format online for free. Save documents for long-term archiving and standard preservation. Secure, reliable, no watermarks.',
+    keywords: ['pdf to pdfa', 'pdf/a converter', 'archive pdf', 'iso standard pdf'],
+    h1: 'Convert PDF to PDF/A Online Free',
+    faqs: [
+      {
+        question: 'Why should I convert my PDF to PDF/A?',
+        answer: 'PDF/A is an ISO-standardized version of PDF designed for archiving. It ensures your documents can be opened and read correctly for decades to come.',
+      },
+    ],
+  },
+  'html-to-pdf': {
+    title: 'HTML to PDF Converter - Convert Web Pages Free | AdobeWork',
+    description: 'Convert web pages and HTML files to PDF documents online for free. Save webpages, articles, and recipes as high-quality PDFs with preserved layouts.',
+    keywords: ['html to pdf', 'convert webpage to pdf', 'web to pdf converter'],
+    h1: 'Convert HTML and Web Pages to PDF Free',
+    faqs: [
+      {
+        question: 'How can I convert a web page to PDF?',
+        answer: 'Simply enter the URL of the web page or upload your HTML files, click Convert, and download your page as a clean and professional PDF document.',
+      },
+    ],
+  },
 };
 
 /**
