@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useId } from 'react';
 import { FAQ as FAQType } from '@/types/tool';
 
 const homeFAQs: FAQType[] = [
@@ -37,12 +37,17 @@ interface FAQItemProps {
 }
 
 const FAQItem: React.FC<FAQItemProps> = ({ faq, isOpen, onToggle }) => {
+  const triggerId = useId();
+  const contentId = useId();
+
   return (
     <div className="border-b border-gray-200 last:border-b-0">
       <button
+        id={triggerId}
         className="w-full py-5 flex items-center justify-between text-left focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 rounded-lg"
         onClick={onToggle}
         aria-expanded={isOpen}
+        aria-controls={contentId}
       >
         <span className="text-lg font-medium text-gray-900 pr-4">
           {faq.question}
@@ -56,12 +61,16 @@ const FAQItem: React.FC<FAQItemProps> = ({ faq, isOpen, onToggle }) => {
             viewBox="0 0 24 24"
             stroke="currentColor"
             strokeWidth={2}
+            aria-hidden="true"
           >
             <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
           </svg>
         </span>
       </button>
       <div
+        id={contentId}
+        role="region"
+        aria-labelledby={triggerId}
         className={`overflow-hidden transition-all duration-200 ${
           isOpen ? 'max-h-96 pb-5' : 'max-h-0'
         }`}
