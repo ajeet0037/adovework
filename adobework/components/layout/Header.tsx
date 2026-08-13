@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useId } from 'react';
 
 interface ToolLink {
   href: string;
@@ -100,9 +100,12 @@ const toolCategories: ToolCategory[] = [
 // Logo Component - Simplified for faster render
 function Logo() {
   return (
-    <Link href="/" className="flex items-center gap-2">
+    <Link
+      href="/"
+      className="flex items-center gap-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+    >
       <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-red-500 to-orange-500">
-        <svg className="h-5 w-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+        <svg className="h-5 w-5 text-white" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z"/>
           <path d="M14 2v6h6" fill="none" stroke="currentColor" strokeWidth="1.5"/>
         </svg>
@@ -117,16 +120,19 @@ function MegaDropdown({
   category, 
   isOpen, 
   onMouseEnter, 
-  onMouseLeave 
+  onMouseLeave,
+  onClick
 }: { 
   category: ToolCategory; 
   isOpen: boolean; 
   onMouseEnter: () => void;
   onMouseLeave: () => void;
+  onClick: () => void;
 }) {
   const toolCount = category.tools.length;
   const gridCols = toolCount <= 4 ? 'grid-cols-1' : 'grid-cols-2';
   const width = toolCount <= 4 ? 'w-[280px]' : 'w-[480px]';
+  const menuId = useId();
 
   return (
     <div 
@@ -135,13 +141,17 @@ function MegaDropdown({
       onMouseLeave={onMouseLeave}
     >
       <button
-        className={`flex items-center gap-1.5 px-3 py-2 text-sm font-medium rounded-lg transition-all duration-200 ${
+        onClick={onClick}
+        aria-haspopup="true"
+        aria-expanded={isOpen}
+        aria-controls={menuId}
+        className={`flex items-center gap-1.5 px-3 py-2 text-sm font-medium rounded-lg transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 ${
           isOpen 
             ? 'bg-gray-100 text-primary-600' 
             : 'text-gray-700 hover:bg-gray-50 hover:text-primary-600'
         }`}
       >
-        <span className={`w-6 h-6 rounded-md bg-gradient-to-br ${category.color} text-white text-[10px] font-bold flex items-center justify-center`}>
+        <span className={`w-6 h-6 rounded-md bg-gradient-to-br ${category.color} text-white text-[10px] font-bold flex items-center justify-center`} aria-hidden="true">
           {category.icon}
         </span>
         <span>{category.name}</span>
@@ -150,44 +160,46 @@ function MegaDropdown({
           fill="none" 
           stroke="currentColor" 
           viewBox="0 0 24 24"
+          aria-hidden="true"
         >
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
         </svg>
       </button>
       
-      {isOpen && (
-        <div className={`absolute top-full left-1/2 -translate-x-1/2 mt-2 ${width} bg-white rounded-2xl shadow-2xl border border-gray-100 p-4 z-50`}>
-          <div className="flex items-center gap-3 mb-4 pb-3 border-b border-gray-100">
-            <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${category.color} flex items-center justify-center text-white text-xs font-bold shadow-lg`}>
-              {category.icon}
-            </div>
-            <div>
-              <h3 className="font-semibold text-gray-900">{category.name}</h3>
-              <p className="text-xs text-gray-500">Select a tool to get started</p>
-            </div>
+      <div
+        id={menuId}
+        className={`absolute top-full left-1/2 -translate-x-1/2 mt-2 ${width} bg-white rounded-2xl shadow-2xl border border-gray-100 p-4 z-50 ${isOpen ? 'block' : 'hidden'}`}
+      >
+        <div className="flex items-center gap-3 mb-4 pb-3 border-b border-gray-100">
+          <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${category.color} flex items-center justify-center text-white text-xs font-bold shadow-lg`} aria-hidden="true">
+            {category.icon}
           </div>
-          
-          <div className={`grid ${gridCols} gap-1`}>
-            {category.tools.map((tool) => (
-              <Link
-                key={tool.href}
-                href={tool.href}
-                className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-gray-50 transition-colors group"
-              >
-                <span className="w-8 h-8 rounded-lg bg-gray-100 text-gray-600 text-xs font-semibold flex items-center justify-center group-hover:bg-primary-100 group-hover:text-primary-600 transition-colors">
-                  {tool.icon}
-                </span>
-                <div>
-                  <span className="block text-sm font-medium text-gray-900 group-hover:text-primary-600 transition-colors">
-                    {tool.label}
-                  </span>
-                  <span className="block text-xs text-gray-500">{tool.description}</span>
-                </div>
-              </Link>
-            ))}
+          <div>
+            <h3 className="font-semibold text-gray-900">{category.name}</h3>
+            <p className="text-xs text-gray-500">Select a tool to get started</p>
           </div>
         </div>
-      )}
+
+        <div className={`grid ${gridCols} gap-1`}>
+          {category.tools.map((tool) => (
+            <Link
+              key={tool.href}
+              href={tool.href}
+              className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-gray-50 transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+            >
+              <span className="w-8 h-8 rounded-lg bg-gray-100 text-gray-600 text-xs font-semibold flex items-center justify-center group-hover:bg-primary-100 group-hover:text-primary-600 transition-colors" aria-hidden="true">
+                {tool.icon}
+              </span>
+              <div>
+                <span className="block text-sm font-medium text-gray-900 group-hover:text-primary-600 transition-colors">
+                  {tool.label}
+                </span>
+                <span className="block text-xs text-gray-500">{tool.description}</span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }
@@ -198,6 +210,7 @@ export function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [mobileExpandedCategory, setMobileExpandedCategory] = useState<string | null>(null);
   const headerRef = useRef<HTMLDivElement>(null);
+  const mobileMenuId = useId();
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
@@ -206,8 +219,18 @@ export function Header() {
         setOpenDropdown(null);
       }
     };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setOpenDropdown(null);
+        setIsMobileMenuOpen(false);
+      }
+    };
     document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
   }, []);
 
   const handleMouseEnter = (name: string) => {
@@ -237,14 +260,15 @@ export function Header() {
                 isOpen={openDropdown === category.name}
                 onMouseEnter={() => handleMouseEnter(category.name)}
                 onMouseLeave={handleMouseLeave}
+                onClick={() => setOpenDropdown(openDropdown === category.name ? null : category.name)}
               />
             ))}
             <Link 
               href="/all-tools" 
-              className="flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-primary-600 hover:text-primary-700 rounded-lg hover:bg-primary-50 transition-colors ml-2"
+              className="flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-primary-600 hover:text-primary-700 rounded-lg hover:bg-primary-50 transition-colors ml-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
             >
               <span>All Tools</span>
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
               </svg>
             </Link>
@@ -252,23 +276,28 @@ export function Header() {
 
           <button
             type="button"
-            className="lg:hidden p-2.5 text-gray-600 hover:bg-gray-100 rounded-xl transition-colors"
+            className="lg:hidden p-2.5 text-gray-600 hover:bg-gray-100 rounded-xl transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isMobileMenuOpen}
+            aria-controls={mobileMenuId}
           >
             {isMobileMenuOpen ? (
-              <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
               </svg>
             ) : (
-              <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
               </svg>
             )}
           </button>
         </div>
 
-        {isMobileMenuOpen && (
-          <nav className="lg:hidden border-t border-gray-200 py-4 max-h-[75vh] overflow-y-auto">
+        <nav
+          id={mobileMenuId}
+          className={`lg:hidden border-t border-gray-200 py-4 max-h-[75vh] overflow-y-auto ${isMobileMenuOpen ? 'block' : 'hidden'}`}
+        >
             {toolCategories.map((category) => (
               <div key={category.name} className="mb-2">
                 <button
@@ -325,7 +354,6 @@ export function Header() {
               </svg>
             </Link>
           </nav>
-        )}
       </div>
     </header>
   );
