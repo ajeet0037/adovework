@@ -656,6 +656,114 @@ export const TOOL_SEO: Record<string, ToolPageMeta> = {
       },
     ],
   },
+  'ocr-pdf': {
+    title: 'OCR PDF - Extract Text from Scanned PDFs Free | AdobeWork',
+    description: 'Extract text from scanned PDF files and images online for free with AI. Secure OCR tool converts documents to searchable, editable text PDFs in seconds.',
+    keywords: ['ocr pdf', 'pdf to text', 'optical character recognition', 'extract text', 'scanned pdf'],
+    h1: 'Extract Text from Scanned PDFs with AI OCR',
+    faqs: [
+      {
+        question: 'How do I OCR a PDF document?',
+        answer: 'Simply upload your scanned PDF or image, select the document language, click OCR, and download your newly searchable, editable PDF file.',
+      },
+    ],
+  },
+  'repair-pdf': {
+    title: 'Repair PDF - Fix Corrupted or Damaged PDFs Free | AdobeWork',
+    description: 'Fix damaged, corrupted, or broken PDF documents online for free. Recover content, tables, and text from unreadable PDF files securely in one click.',
+    keywords: ['repair pdf', 'fix corrupted pdf', 'recover pdf', 'damaged pdf', 'restore pdf'],
+    h1: 'Repair and Fix Corrupted PDF Files Online',
+    faqs: [
+      {
+        question: 'Can corrupted PDF files be recovered?',
+        answer: 'Yes, AdobeWork analyzes the structure of corrupted PDFs and rebuilds damaged sections to recover text, images, and formatting wherever possible.',
+      },
+    ],
+  },
+  'compare-pdf': {
+    title: 'Compare PDF - Find Differences Between PDF Files | AdobeWork',
+    description: 'Compare two PDF documents side-by-side online for free. Highlight text changes, added or deleted elements, and visual differences instantly with AI.',
+    keywords: ['compare pdf', 'pdf difference', 'compare documents', 'find differences'],
+    h1: 'Compare PDF Documents Side-by-Side Online',
+    faqs: [
+      {
+        question: 'How do I compare two PDF files?',
+        answer: 'Upload both PDF files to our compare tool, click Compare, and see highlighted differences side-by-side, detailing text additions and deletions.',
+      },
+    ],
+  },
+  'scan-to-pdf': {
+    title: 'Scan to PDF - Convert Images to Clean PDFs Free | AdobeWork',
+    description: 'Scan documents using your device camera or files and convert them to clean, high-quality PDF files online. Auto-perspective correction and contrast.',
+    keywords: ['scan to pdf', 'camera to pdf', 'mobile scanner', 'image scanner'],
+    h1: 'Scan Documents to PDF Online Free',
+    faqs: [
+      {
+        question: 'How can I scan documents to PDF?',
+        answer: 'Use our tool to capture images with your camera or upload photo files, apply auto-cropping or deskewing, and save the enhanced pages as a PDF.',
+      },
+    ],
+  },
+  'crop-pdf': {
+    title: 'Crop PDF Pages - Trim Margins and Resize PDFs | AdobeWork',
+    description: 'Crop PDF pages to remove margins, headers, or footers online for free. Crop specific pages or the entire document with customizable box selections.',
+    keywords: ['crop pdf', 'trim pdf margins', 'resize pdf', 'remove headers'],
+    h1: 'Crop and Trim PDF Pages Online Free',
+    faqs: [
+      {
+        question: 'Can I crop individual PDF pages?',
+        answer: 'Yes, our Crop PDF tool lets you apply the crop region to a single page, a specific page range, or across all pages of your document simultaneously.',
+      },
+    ],
+  },
+  'page-numbers': {
+    title: 'Add Page Numbers to PDF - Free PDF Numbering | AdobeWork',
+    description: 'Add page numbers to your PDF documents online for free. Customize numbering style, font size, alignment, margins, and start page easily and securely.',
+    keywords: ['add page numbers', 'paginate pdf', 'pdf numbering', 'number pages'],
+    h1: 'Add Page Numbers to PDF Documents Online',
+    faqs: [
+      {
+        question: 'Can I choose where page numbers appear?',
+        answer: 'Yes, you can align page numbers to the header or footer, position them left, center, or right, and choose customized font sizes and formats.',
+      },
+    ],
+  },
+  'redact-pdf': {
+    title: 'Redact PDF - Permanently Remove Sensitive Info | AdobeWork',
+    description: 'Permanently black out and remove sensitive text or images from your PDF files online for free. Secure redaction tool ensures your data stays private.',
+    keywords: ['redact pdf', 'black out text', 'remove sensitive info', 'hide pdf text'],
+    h1: 'Permanently Redact PDF Documents Online',
+    faqs: [
+      {
+        question: 'Is redacted text fully unrecoverable?',
+        answer: 'Yes, AdobeWork completely sanitizes the document, ensuring redacted text and image data are permanently deleted from the underlying source file.',
+      },
+    ],
+  },
+  'pdf-to-pdfa': {
+    title: 'PDF to PDF/A Converter - Long-term Archiving | AdobeWork',
+    description: 'Convert PDF documents to ISO-standard PDF/A format online for free. Ensure long-term preservation, compliance, and archiving of your essential files.',
+    keywords: ['pdf to pdfa', 'archive pdf', 'pdf compliance', 'pdfa converter'],
+    h1: 'Convert PDF to PDF/A for Archiving Free',
+    faqs: [
+      {
+        question: 'Why should I convert PDF to PDF/A?',
+        answer: 'PDF/A is an ISO-standardized version of PDF designed for long-term archiving, ensuring files render identically on any system for decades to come.',
+      },
+    ],
+  },
+  'html-to-pdf': {
+    title: 'HTML to PDF Converter - Save Web Pages as PDF | AdobeWork',
+    description: 'Convert HTML documents, web pages, or raw code to high-quality PDF files online for free. Perfect formatting, custom page setup, and rapid delivery.',
+    keywords: ['html to pdf', 'web page to pdf', 'url to pdf', 'save web page'],
+    h1: 'Convert HTML and Web Pages to PDF Online',
+    faqs: [
+      {
+        question: 'Can I convert a live URL to PDF?',
+        answer: 'Yes, simply paste the web page link into our HTML to PDF converter, customize your paper size and margin settings, and download the resulting PDF.',
+      },
+    ],
+  },
 };
 
 /**
