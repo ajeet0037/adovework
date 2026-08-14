@@ -40,9 +40,11 @@ export function CameraCaptureButton({
         type="button"
         onClick={() => setIsOpen(true)}
         disabled={disabled}
+        aria-label="Take photo with camera"
         className={`
           flex items-center gap-2 text-sm text-gray-600 hover:text-gray-900
           transition-colors disabled:opacity-50 disabled:cursor-not-allowed
+          focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 focus-visible:outline-none rounded-md
           ${className}
         `}
       >
@@ -76,7 +78,8 @@ export function CameraCaptureButton({
               <h3 className="text-lg font-semibold text-gray-900">Take a Photo</h3>
               <button
                 onClick={() => setIsOpen(false)}
-                className="p-1 text-gray-400 hover:text-gray-600"
+                aria-label="Close modal"
+                className="p-1 text-gray-400 hover:text-gray-600 focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 focus-visible:outline-none rounded-md"
               >
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
