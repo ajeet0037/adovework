@@ -184,9 +184,11 @@ export function BatchProcessor({
                 {job?.status === 'completed' && job.result && (
                   <button
                     onClick={() => handleDownloadSingle(job)}
-                    className="text-sm text-blue-600 hover:text-blue-800 px-2"
+                    className="text-sm text-blue-600 hover:text-blue-800 px-2 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                    aria-label={`Download ${file.name}`}
+                    title={`Download ${file.name}`}
                   >
-                    📥
+                    <span aria-hidden="true">📥</span>
                   </button>
                 )}
               </div>
