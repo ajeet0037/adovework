@@ -146,4 +146,30 @@ describe('Feature: adobework, Property 2: Progress Bar Rendering', () => {
       { numRuns: 100 }
     );
   });
+
+  it('should include role="status" and aria-live="polite" for dynamic updates and reflect custom message in aria-label', { timeout: 30000 }, () => {
+    fc.assert(
+      fc.property(
+        fc.integer({ min: 0, max: 100 }),
+        fc.constantFrom(...allStatuses),
+        fc.string({ minLength: 1, maxLength: 20 }),
+        (progress, status, customMessage) => {
+          const { unmount } = render(<ProgressBar progress={progress} status={status} message={customMessage} />);
+
+          const statusRegion = screen.getByRole('status');
+          const isPolite = statusRegion.getAttribute('aria-live') === 'polite';
+
+          const progressbar = screen.getByRole('progressbar');
+          const ariaLabel = progressbar.getAttribute('aria-label');
+          const expectedLabel = `${customMessage}: ${progress}%`;
+
+          const result = isPolite && ariaLabel === expectedLabel;
+
+          unmount();
+          return result;
+        }
+      ),
+      { numRuns: 50 }
+    );
+  });
 });

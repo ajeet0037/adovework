@@ -52,12 +52,17 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
   const clampedProgress = Math.min(100, Math.max(0, progress));
   const styles = statusStyles[status];
   const statusLabel = statusLabels[status];
+  const activeLabel = message || statusLabel;
 
   return (
     <div className="w-full">
-      <div className="flex justify-between items-center mb-2">
+      <div
+        className="flex justify-between items-center mb-2"
+        role="status"
+        aria-live="polite"
+      >
         <span className={`text-sm font-medium ${styles.text}`}>
-          {message || statusLabel}
+          {activeLabel}
         </span>
         {showPercentage && (
           <span className={`text-sm font-medium ${styles.text}`}>
@@ -71,7 +76,7 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
         aria-valuenow={clampedProgress}
         aria-valuemin={0}
         aria-valuemax={100}
-        aria-label={`${statusLabel}: ${Math.round(clampedProgress)}%`}
+        aria-label={`${activeLabel}: ${Math.round(clampedProgress)}%`}
         aria-busy={status === 'uploading' || status === 'processing'}
       >
         <div
