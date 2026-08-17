@@ -49,16 +49,16 @@ export const Hero: React.FC<HeroProps> = ({
           <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link 
               href={ctaHref}
-              className="inline-flex items-center px-5 py-2.5 text-sm font-semibold text-white bg-primary-600 rounded-lg hover:bg-primary-700 transition-colors"
+              className="inline-flex items-center px-5 py-2.5 text-sm font-semibold text-white bg-primary-600 rounded-lg hover:bg-primary-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
             >
               {ctaText}
-              <svg className="w-4 h-4 ml-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-4 h-4 ml-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
               </svg>
             </Link>
             <Link 
               href="/about"
-              className="inline-flex items-center px-5 py-2.5 text-sm font-semibold text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
+              className="inline-flex items-center px-5 py-2.5 text-sm font-semibold text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
             >
               About Us
             </Link>
@@ -72,7 +72,7 @@ export const Hero: React.FC<HeroProps> = ({
                 <Link
                   key={tool.href}
                   href={tool.href}
-                  className="px-3 py-2 bg-white rounded-lg border border-gray-200 text-sm text-gray-700 hover:border-primary-300 hover:text-primary-600 transition-colors"
+                  className="px-3 py-2 bg-white rounded-lg border border-gray-200 text-sm text-gray-700 hover:border-primary-300 hover:text-primary-600 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
                 >
                   {tool.label}
                 </Link>
